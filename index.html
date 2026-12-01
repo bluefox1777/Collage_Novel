@@ -689,10 +689,259 @@ footer{max-width:760px;margin:0 auto;padding:0 20px 36px;font-size:13px;color:va
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:6px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
 @media (max-width:480px){.logo{font-size:17px;white-space:nowrap}.hd{gap:8px}.hd nav{font-size:14px;gap:2px}.hd nav>a[data-nv]{padding:5px 7px;font-size:11px}.hbt{gap:6px}.hbt .btn{padding:6px 10px;font-size:13px}.sh{flex-direction:column;align-items:flex-start}.shw.hasb{padding:16px;margin:0 -16px 16px}.two{grid-template-columns:1fr}.hd nav{gap:2px}}
+/* ===== 콜타 ===== */
+.ctw{max-width:760px}
+.cth{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:6px}
+.ctlogo{display:inline-flex;align-items:baseline;gap:8px;font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+.ctlogo span{font-size:13px;font-weight:500;letter-spacing:0;color:var(--mute)}
+.ctas{display:inline-flex;align-items:center;gap:8px;padding:4px 6px 4px 4px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.ctas .mu{margin:0;font-size:12px;white-space:nowrap}
+.ctas select{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--ink);padding:4px 2px;max-width:160px}
+.ctn{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:10px 0 18px;overflow-x:auto}
+.ctn a{position:relative;display:inline-flex;align-items:center;gap:6px;padding:11px 14px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.ctn a.on{color:var(--ink);border-bottom-color:var(--ink)}
+.ctnb{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e5484d;color:#fff;font-size:11px;font-weight:700}
+.ctwarn{margin:0 0 16px;padding:10px 14px;border-radius:8px;background:var(--card);border:1px dashed var(--line);font-size:14px;color:var(--mute)}
+.ctem{padding:40px 10px;text-align:center;color:var(--mute)}
+.ctbar{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin:4px 0 16px}
+.ctbar .mu{margin:2px 0 0}
+.ctseg{display:flex;gap:6px;flex-wrap:wrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cth1{font-size:22px;margin:0}
+.btn.sm{padding:5px 12px;font-size:13px}
+.ctw .btn svg{vertical-align:-3px}
+.ctbk{display:inline-flex;align-items:center;gap:4px;margin:0 0 12px;color:var(--mute);text-decoration:none;font-size:14px}
+.ctnm{font-weight:700;color:var(--ink);text-decoration:none}
+.ctnm.ctop{color:var(--ac)}
+.ctrl{display:block;font-size:12px;color:var(--mute);line-height:1.3}
+.ctx{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;line-height:1.7;margin:0}
+.av.ctan{background:var(--line);color:var(--mute)}
+/* 근황 */
+.ctsts{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;margin-bottom:6px;scrollbar-width:thin}
+.csti{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;width:70px;border:0;background:none;padding:0;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
+.csti>span:last-child{max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cstr{position:relative;display:inline-flex;padding:3px;border-radius:50%;border:2px solid var(--line)}
+.cstr.on{border-color:#e0864b}
+.cstp{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:var(--ac);color:var(--on);border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1}
+.cstr.on .cstp{display:none}
+.csti.me .cstr.on+span{color:var(--mute)}
+.ctsr{padding:8px 0;border-bottom:1px solid var(--line)}
+.ctsr p{margin:0}.ctsr .mu{font-size:12px;margin-top:2px}
+.ctsl{display:block;margin-top:10px;font-size:13px}
+.ctsl input{width:100%;margin-top:4px}
+/* 게시물 카드 */
+.ctfd{display:flex;flex-direction:column;gap:18px}
+.ctp,.ctv{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ctph{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.ctpa{display:inline-flex}
+.ctpn{flex:1;min-width:0;display:flex;flex-direction:column}
+.ctpn .mu{margin:0;font-size:12px}
+.ctt{margin:0;font-size:12px;white-space:nowrap}
+.ctim{display:grid;gap:2px;background:var(--line)}
+.ctim img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.ctim.n1 img{max-height:560px;object-fit:contain;background:#000}
+.ctim.n2{grid-template-columns:1fr 1fr}.ctim.n2 img{aspect-ratio:4/5}
+.ctim.n3{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}.ctim.n3 img:first-child{grid-row:span 2}.ctim.n3 img{aspect-ratio:auto;min-height:150px}
+.ctim.n4{grid-template-columns:1fr 1fr}.ctim.n4 img{aspect-ratio:1}
+.ctim.full.n1 img{max-height:none}
+.ctpb{padding:10px 14px 12px}
+.ctpb .ctx{margin-bottom:6px}
+.ctac{display:flex;align-items:center;gap:4px;padding:4px 10px 6px}
+.ctpb .ctac{padding:2px 0 0;margin-left:-6px}
+.ctcm{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--mute);font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
+.ctcm:hover{background:var(--bg)}
+.ctcm svg{width:19px;height:19px}
+/* 게시판 */
+.ctbs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.ctbs .chip{text-decoration:none}
+.ctl{border-top:1px solid var(--line)}
+.ctr{display:flex;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.ctr:hover{background:var(--card)}
+.ctrb{flex:1;min-width:0}
+.ctrb b{display:block;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctrb p{margin:3px 0 0;font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctrm{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:5px;font-size:12px;color:var(--mute)}
+.ctk{display:inline-flex;align-items:center;gap:3px}.ctk svg{width:13px;height:13px}
+.ctth{flex:none;width:64px;height:64px;border-radius:8px;object-fit:cover}
+.ctr .acts{margin-top:8px}
+/* 글 보기 */
+.ctvt{font-size:21px;margin:0;padding:0 14px 10px}
+.ctvx{padding:0 14px 12px}
+.ctv .ctim{margin:0 0 12px}
+.ctv .ctac{border-top:1px solid var(--line);padding:6px 10px}
+.ctcs{margin-top:22px}
+.ctf{margin-top:18px}
+.ctf textarea,#ctee{width:100%}
+/* 글쓰기 */
+.ctwf textarea{width:100%}
+.ctip{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ctipi{position:relative;width:92px;height:92px}
+.ctipi img{width:100%;height:100%;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.ctipi .cib{position:absolute;top:4px;right:4px;width:26px;height:26px;background:var(--card);border-radius:50%}
+/* 캐릭터 둘러보기 */
+.ctq{flex:1 1 200px;max-width:260px}
+.ctpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ctpc{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:center}
+.ctpca{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);text-decoration:none;min-width:0;max-width:100%}
+.ctpca b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctpca .mu{margin:2px 0 0;font-size:12px}
+.ctfl{display:flex;flex-direction:column;gap:2px;margin-top:8px;max-height:320px;overflow:auto}
+.ctfl a{display:flex;align-items:center;gap:9px;padding:6px 4px;border-radius:8px;color:var(--ink);text-decoration:none}
+.ctfl a:hover{background:var(--bg)}
+.ctfl .mu{margin:0 0 0 auto;font-size:12px}
+#ctnq{width:100%;margin-top:4px}
+/* 편지 */
+.ctlt .ctrb b{white-space:normal}
+.ctlt.nw .ctrb p{color:var(--ink);font-weight:600}
+.ctnew{color:#e5484d;font-weight:700}
+.ctlh{display:flex;align-items:center;gap:10px;margin:0 0 18px}
+.ctlts{display:flex;flex-direction:column;gap:14px}
+.ltr{max-width:88%;padding:16px 20px 12px;border-radius:4px;background:#fbf7ee;color:#2a2620;border:1px solid #e6dcc8;box-shadow:0 8px 16px -14px rgba(60,40,10,.6)}
+.ltr.out{align-self:flex-end;background:#f1f4f8;border-color:#d9e0e8}
+.ltr .lth{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#7a7060}
+.ltr .lth .mu{margin:0;color:#7a7060;font-size:12px}
+.ltt{margin:10px 0 6px;font-family:'Gowun Batang','Noto Serif KR',serif;font-weight:700}
+.ltb{margin:0;font-family:'Gowun Batang','Noto Serif KR',serif;font-size:16px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.ltf{margin:10px 0 0;text-align:right;font-family:'Gowun Batang','Noto Serif KR',serif}
+.ltr .cib{color:#7a7060}
+.ltr.new .ltb i.fc{font-style:inherit;animation:ltw .5s ease-out both;animation-delay:calc(var(--p)*2.4s)}
+@keyframes ltw{from{opacity:0;filter:blur(2px)}to{opacity:1;filter:none}}
+body.fxoff .ltr.new .ltb i.fc{animation:none}
+@media (prefers-reduced-motion:reduce){.ltr.new .ltb i.fc{animation:none}}
+.ctlc{margin-top:22px}
+.ctlc textarea{width:100%;font-family:'Gowun Batang','Noto Serif KR',serif;font-size:15.5px;line-height:1.8}
+/* 프로필 */
+.ctpro{margin-bottom:24px}
+.ctprh{display:flex;align-items:center;gap:22px}
+.av.ctbig{width:96px;height:96px;font-size:38px}
+.ctpri{min-width:0}
+.ctpri h1{margin:0}
+.ctprr{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0 0;font-size:14px;color:var(--mute)}
+.ctrole{display:inline-flex;align-items:center;padding:1px 10px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600}
+.ctbio{white-space:pre-wrap;margin:14px 0 0;line-height:1.7;max-width:36em}
+.ctnow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.ctnow p{margin:0;flex:1;min-width:0}.ctnow .mu{margin:0;font-size:12px}
+.ctnowl{font-size:12px;font-weight:700;color:#e0864b}
+.ctpra{margin-top:16px}
+.ctmu.on{border-color:var(--ac);color:var(--ac)}
+.ctmu svg{vertical-align:-3px;margin-right:4px}
+.cttb{display:flex;border-bottom:1px solid var(--line);margin:26px 0 16px;overflow-x:auto}
+.cttb button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 12px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--mute);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.cttb button .mu{margin:0;font-size:12px;font-weight:400}
+.cttb button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.ctgr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.ctgi{position:relative;aspect-ratio:1;display:block;overflow:hidden;background:var(--card);border-radius:2px}
+.ctgi img{width:100%;height:100%;object-fit:cover;display:block}
+.ctgi.tx{display:flex;align-items:center;justify-content:center;padding:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;line-height:1.5;text-align:center}
+.ctgi.tx span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.ctgm{position:absolute;top:6px;right:6px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+@media (max-width:480px){.ctlogo{font-size:25px}.ctprh{gap:14px}.av.ctbig{width:72px;height:72px;font-size:28px}.ltr{max-width:100%}.ctas select{max-width:120px}.ctas .mu{display:none}}
+
+/* 관리자에게만 보일 때 */
+.ctadm{margin:6px 0 0;padding:8px 12px;border-radius:8px;font-size:13px;background:color-mix(in srgb,var(--ac) 12%,var(--card));color:var(--ink);border:1px solid color-mix(in srgb,var(--ac) 35%,var(--line))}
+/* 오늘의 학식 (피드) */
+.cttm{display:flex;align-items:flex-start;gap:12px;margin:0 0 18px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+.cttm:hover{border-color:var(--ac)}
+.cttm>svg{flex:none;width:26px;height:26px;color:var(--ac);margin-top:1px}
+.cttm>span{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:14px}
+.cttm>span>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cttm i{font-style:normal;font-weight:700;color:var(--mute);font-size:12px;margin-right:2px}
+/* 식단 꼬리표 */
+.ctmc{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin:0 0 8px;padding:8px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13.5px}
+.ctmc:hover{border-color:var(--ac)}
+.ctmc svg{width:16px;height:16px;color:var(--ac);align-self:center}
+.ctmc span{color:var(--mute);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 140px}
+.ctvm{padding:0 14px 4px}
+.ctmt{color:var(--ac)}
+/* 강의 · 시간표 */
+.cth2{margin:28px 0 12px}
+.cth3{font-size:16px;margin:24px 0 8px}
+.cth2s{font-size:17px;margin:18px 0 10px}
+.ctlq{display:block;max-width:none;width:100%;margin:0 0 6px}
+.ctgw{position:relative;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ctgt{display:grid;grid-template-columns:44px repeat(5,minmax(58px,1fr));grid-template-rows:30px repeat(9,46px);min-width:340px}
+.ctgh{display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:var(--mute);border-bottom:1px solid var(--line)}
+.ctgp{grid-column:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:4px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);line-height:1.15}
+.ctgp b{color:var(--ink);font-size:13px}
+.ctgp small{font-size:10px}
+.ctgc{border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.ctgb{position:relative;z-index:1;display:flex;flex-direction:column;gap:1px;margin:2px;padding:4px 6px;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--c) 22%,var(--card));border-left:3px solid var(--c);color:var(--ink);text-decoration:none;font-size:12px;line-height:1.25}
+.ctgb:hover{background:color-mix(in srgb,var(--c) 34%,var(--card))}
+.ctgb b{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.ctgb span{color:var(--mute);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctgb.one span{display:none}
+.ctgx{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);margin:0;padding:8px 14px;border-radius:999px;background:var(--card);font-size:13px;text-align:center;max-width:80%}
+.ctlr{gap:12px}
+.ctlc{flex:none;width:6px;align-self:stretch;border-radius:3px;background:var(--c)}
+.ctlr .ctrb{color:var(--ink);text-decoration:none}
+.ctstar{color:#d69a1a}.ctstar .mu{margin:0 0 0 2px;font-size:12px}
+.ctbg{flex:none;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.ctlv{border-top:4px solid var(--c)}
+.ctlvh{padding:14px 14px 4px}
+.ctlvh .ctvt{padding:0 0 8px}
+.ctlvm{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14.5px}
+.ctlvm>svg{width:17px;height:17px;color:var(--mute);flex:none}
+.ctlvm .mu{margin:0;font-size:12px}
+.ctlvt{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.ctstu{display:flex;flex-wrap:wrap;gap:10px 14px}
+.ctstu a{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;text-decoration:none;font-size:12px}
+.ctstu a span{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctrs{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.ctrsn{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.ctrs .mu{margin:0}
+.ctsv{display:inline-flex;gap:1px;vertical-align:-3px}
+.ctsv i{display:inline-flex;color:var(--line)}
+.ctsv i.on{color:#e0a526}
+.ctsv i.on svg{fill:currentColor}
+.ctsv svg{width:18px;height:18px}
+.ctsv.ctss{margin-left:6px}.ctsv.ctss svg{width:13px;height:13px}
+.ctsp{display:flex;align-items:center;gap:2px;margin:0 0 8px}
+.ctsp button{display:inline-flex;padding:3px;border:0;background:none;color:var(--line);cursor:pointer;border-radius:6px}
+.ctsp button:hover{color:#e0a526}
+.ctsp button.on{color:#e0a526}.ctsp button.on svg{fill:currentColor}
+.ctsp svg{width:28px;height:28px}
+.ctsp .mu{margin:0 0 0 8px;font-size:13px}
+.ctrv .cmh{display:flex;align-items:center;flex-wrap:wrap;gap:0 4px}
+.ctrvh{margin:0 0 10px}
+#ctrx{width:100%}
+.ctlf input,.ctlf textarea{width:100%}
+.ctfs{border:1px solid var(--line);border-radius:10px;padding:8px 14px 14px;margin:16px 0}
+.ctfs legend{font-weight:600;font-size:14px;padding:0 6px}
+.ctfs legend .mu{font-weight:400;margin:0}
+.ctslr{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.ctslr select{display:inline-block;width:auto;margin:0;padding:7px 9px}
+.ctslr .mu{margin:0;font-size:13px}
+/* 학식 */
+.ctwk{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.ctwk b{font-size:15px;min-width:110px;text-align:center}
+.ctwk .cib svg{width:20px;height:20px}
+.ctdy{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.ctdy a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
+.ctdy a span{font-size:12px;color:var(--mute)}
+.ctdy a b{font-size:17px}
+.ctdy a.td b{color:var(--ac)}
+.ctdy a.has::after{content:"";position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:var(--ac)}
+.ctdy a.on{background:var(--ink);border-color:var(--ink)}
+.ctdy a.on span,.ctdy a.on b{color:var(--bg)}
+.ctdy a.on.has::after{background:var(--bg)}
+.ctmeals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+.ctmeal{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.ctmh{display:flex;align-items:center;gap:8px;padding:10px 12px 6px}
+.ctmh b{font-size:15px}
+.ctmn{font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,#e0864b 18%,var(--card));color:#c0692f}
+.ctmeal ul{margin:2px 0 0;padding:0 14px 10px 30px;line-height:1.75;flex:1}
+.ctmeal>.mu{margin:2px 12px 14px}
+.ctmeal.empty{background:transparent;border-style:dashed}
+.ctmi{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in}
+.ctmf{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 10px 12px;border-top:1px solid var(--line)}
+.ctmf .mu{margin:0;font-size:12.5px}
+.ctmep textarea,.ctmep input[type=text],.ctmep #ctmn{width:100%}
+@media (max-width:480px){.ctdy{gap:3px}.ctdy a{padding:6px 0 9px}.ctdy a b{font-size:15px}.ctgt{grid-template-columns:34px repeat(5,minmax(50px,1fr))}}
+
 </style>
 </head>
 <body>
-<header><div class="hd"><a class="logo" href="#home">라이브러리 오브 콜라주</a><button type="button" class="onl" id="onl" hidden onclick="pvToggle()"></button><nav><a href="#home" data-nv="home"><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M4 5.5A1.5 1.5 0 0 1 5.5 4H9v16H5.5A1.5 1.5 0 0 1 4 18.5z'/><path d='M9 4h4.5A1.5 1.5 0 0 1 15 5.5v13A1.5 1.5 0 0 1 13.5 20H9z'/><path d='m16.6 6.2 2.6-.7a1 1 0 0 1 1.2.7l2.3 9.6'/></svg></span><span class="nvt">작품</span></a><a href="#mine" data-nv="mine"><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M12 20h8'/><path d='M16.5 3.6a2 2 0 0 1 2.9 2.8L7.8 18.1 4 19l.9-3.8z'/></svg></span><span class="nvt">내 작품</span></a><a href="#chars" data-nv="chars"><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='12' cy='8' r='3.6'/><path d='M5 20a7 7 0 0 1 14 0'/></svg></span><span class="nvt">캐릭터</span></a><a href="#music" data-nv="music"><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='7' cy='17.5' r='2.8'/><circle cx='18' cy='15.5' r='2.5'/><path d='M9.8 17.5V7l10.7-2.6v11.1'/></svg></span><span class="nvt">음원</span></a><a href="#notices" data-nv="notices"><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3.5 10v4a1.5 1.5 0 0 0 1.5 1.5h2L13 20V4L7 8.5H5A1.5 1.5 0 0 0 3.5 10z'/><path d='M17 9.2a4 4 0 0 1 0 5.6'/><path d='M19.6 6.4a8 8 0 0 1 0 11.2'/></svg></span><span class="nvt">공지</span></a><a href="#settings" data-nv="settings"><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='12' cy='12' r='3'/><path d='M19.4 14.5a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1v.3a2 2 0 1 1-4 0v-.2a1.6 1.6 0 0 0-2.8-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7h-.3a2 2 0 1 1 0-4h.2a1.6 1.6 0 0 0 1.1-2.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1A1.6 1.6 0 0 0 10.2 3v-.3a2 2 0 1 1 4 0v.2a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7h.3a2 2 0 1 1 0 4h-.2a1.6 1.6 0 0 0-1.5 1z'/></svg></span><span class="nvt">설정</span></a><a class="bell" href="#alerts" id="bl" aria-label="알림"></a><span class="hbt"><a class="btn ghost" href="#new">작품 만들기</a><a class="btn" href="#write">글쓰기</a></span></nav></div></header>
+<header><div class="hd"><a class="logo" href="#home">라이브러리 오브 콜라주</a><button type="button" class="onl" id="onl" hidden onclick="pvToggle()"></button><nav><a href="#home" data-nv="home"><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M4 5.5A1.5 1.5 0 0 1 5.5 4H9v16H5.5A1.5 1.5 0 0 1 4 18.5z'/><path d='M9 4h4.5A1.5 1.5 0 0 1 15 5.5v13A1.5 1.5 0 0 1 13.5 20H9z'/><path d='m16.6 6.2 2.6-.7a1 1 0 0 1 1.2.7l2.3 9.6'/></svg></span><span class="nvt">작품</span></a><a href="#colta" data-nv="colta" hidden><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='m2.5 9.5 9.5-5 9.5 5-9.5 5z'/><path d='M6.5 11.6v4.4c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.4'/><path d='M21.5 9.5v5'/></svg></span><span class="nvt">콜타</span></a><a href="#mine" data-nv="mine"><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M12 20h8'/><path d='M16.5 3.6a2 2 0 0 1 2.9 2.8L7.8 18.1 4 19l.9-3.8z'/></svg></span><span class="nvt">내 작품</span></a><a href="#chars" data-nv="chars"><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='12' cy='8' r='3.6'/><path d='M5 20a7 7 0 0 1 14 0'/></svg></span><span class="nvt">캐릭터</span></a><a href="#music" data-nv="music"><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='7' cy='17.5' r='2.8'/><circle cx='18' cy='15.5' r='2.5'/><path d='M9.8 17.5V7l10.7-2.6v11.1'/></svg></span><span class="nvt">음원</span></a><a href="#notices" data-nv="notices"><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3.5 10v4a1.5 1.5 0 0 0 1.5 1.5h2L13 20V4L7 8.5H5A1.5 1.5 0 0 0 3.5 10z'/><path d='M17 9.2a4 4 0 0 1 0 5.6'/><path d='M19.6 6.4a8 8 0 0 1 0 11.2'/></svg></span><span class="nvt">공지</span></a><a href="#settings" data-nv="settings"><span class="nvi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='12' cy='12' r='3'/><path d='M19.4 14.5a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1v.3a2 2 0 1 1-4 0v-.2a1.6 1.6 0 0 0-2.8-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7h-.3a2 2 0 1 1 0-4h.2a1.6 1.6 0 0 0 1.1-2.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1A1.6 1.6 0 0 0 10.2 3v-.3a2 2 0 1 1 4 0v.2a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7h.3a2 2 0 1 1 0 4h-.2a1.6 1.6 0 0 0-1.5 1z'/></svg></span><span class="nvt">설정</span></a><a class="bell" href="#alerts" id="bl" aria-label="알림"></a><span class="hbt"><a class="btn ghost" href="#new">작품 만들기</a><a class="btn" href="#write">글쓰기</a></span></nav></div></header>
 <main id="app"></main>
 <aside class="side" id="side" hidden><div class="sdh"><b id="sdc">온라인</b><button type="button" class="sdx" onclick="sideSet(0)" aria-label="접기">✕</button></div><div id="sdl"></div></aside>
 <footer><p class="ftw">부디 당신의 소설을 찾으실 수 있기를.</p><span id="vr"></span></footer>
@@ -751,9 +1000,9 @@ db=emptyDb();
 // ----- 표 한 줄로 바꾸는 함수들 (서버에 보낼 모양) -----
 const rowS=s=>({id:s.id,owner:s.author===ME?UID:s.author,title:s.title,kind:s.kind||'long',status:s.status||'연재중',description:s.desc||'',tags:s.tags||[],core_tags:s.core||[],cast_ids:s.cast||[],leads:s.leads||[],guests:s.guests||[],warns:s.warns||[],notice:s.note||'',notice_at:s.noteAt||null,banner_opacity:Math.max(5,Math.min(100,+s.bop||35)),banner_dir:s.bdir==='left'?'left':'right',coauthors:(s.co||[]).filter(Boolean),...(SPRIV?{hidden:!!s.priv}:{}),cover_path:s.cover?pthI(s.cover):null,banner_path:s.banner?pthI(s.banner):null,theme_track:s.theme||null});
 const rowE=(e,i,sid)=>({id:e.id,series_id:sid,position:i,title:e.title,html:e.html||'',status:e.st||'공개',thumb_path:e.img?pthI(e.img):null,cast_ids:e.cast||[],leads:e.leads||[],guests:e.guests||[],warns:e.warns||[],bgm:e.bgm||'',scenes:e.sc||{},edit_count:e.rev||0,edited_at:e.ed||null,published_at:e.pt||null,relations:e.rel||{},pov:e.pov||'',pov_char:e.povc||null,pov_scenes:e.psc||{},author_note:e.an||''});
-const rowC=c=>({id:c.id,owner:c.owner===ME?UID:c.owner,name:c.name,wiki_link:c.link||'',avatar_path:c.img?pthI(c.img):null,shared_with:c.share||[],font:c.font||'',color:c.color||'',text_color:c.tcolor||'',split_name:c.split!==false,quote:c.quote||''});
+const rowC=c=>({id:c.id,owner:c.owner===ME?UID:c.owner,name:c.name,wiki_link:c.link||'',avatar_path:c.img?pthI(c.img):null,shared_with:c.share||[],font:c.font||'',color:c.color||'',text_color:c.tcolor||'',split_name:c.split!==false,quote:c.quote||'',...(CTON?{role:c.role||'',world:c.world||'',bio:c.bio||'',theme_track:c.theme||null}:{})});
 const rowD=d=>({id:d.id,owner:UID,target:d.sid||'',title:d.title||'',html:d.html||'',cast_ids:d.cast||[],leads:d.leads||[],guests:d.guests||[],warns:d.warns||[],thumb_path:d.img||null,bgm:d.bgm||'',scenes:d.sc||{},pov:d.pov||'',pov_char:d.povc||null,pov_scenes:d.psc||{},author_note:d.an||''});
-const rowU=()=>({user_id:UID,alias_on:db.set.alias!==false,hide_rp:!!db.set.noRp,block_warns:db.set.block||[],bgm_on:db.set.bgm!==false,audio_norm:db.set.anorm!==false,hide_online:db.set.hide===true,volume:db.prefs.vol==null?70:db.prefs.vol,reader:{size:db.prefs.size,lh:db.prefs.lh,th:db.prefs.th,font:db.prefs.font||null,colors:db.colors||[],fxOff:!!db.prefs.fxOff,bgAuto:!!db.prefs.bgAuto,wpOff:!!db.prefs.wpOff,bgNote:db.prefs.bgNote!==false,rd:db.prefs.rd||[],rdAt:db.prefs.rdAt||'',fav:favF(),gview:db.prefs.gview==='grid'?'grid':'list'},aliases:db.prefs.alias||{},notif:db.set.nt||{}});
+const rowU=()=>({user_id:UID,alias_on:db.set.alias!==false,hide_rp:!!db.set.noRp,block_warns:db.set.block||[],bgm_on:db.set.bgm!==false,audio_norm:db.set.anorm!==false,hide_online:db.set.hide===true,volume:db.prefs.vol==null?70:db.prefs.vol,reader:{size:db.prefs.size,lh:db.prefs.lh,th:db.prefs.th,font:db.prefs.font||null,colors:db.colors||[],fxOff:!!db.prefs.fxOff,bgAuto:!!db.prefs.bgAuto,wpOff:!!db.prefs.wpOff,bgNote:db.prefs.bgNote!==false,rd:db.prefs.rd||[],rdAt:db.prefs.rdAt||'',fav:favF(),gview:db.prefs.gview==='grid'?'grid':'list',ctAs:db.prefs.ctAs||''},aliases:db.prefs.alias||{},notif:db.set.nt||{}});
 const mineS=()=>db.series.filter(s=>s.author===ME);
 const coW=s=>!!s&&(s.author===ME||(s.co||[]).includes(ME));
 const wrS=()=>db.series.filter(coW);
@@ -779,17 +1028,18 @@ async function loadAll(){
  D.set={alias:u.alias_on!==false,bgm:u.bgm_on!==false,anorm:u.audio_norm!==false,noRp:!!u.hide_rp,hide:!!u.hide_online,block:u.block_warns||[],nt:Object.assign({eps:true,snote:true,cm:'all',rep:true,seen:'',clr:''},u.notif||{})};
  D.core=(ct||[]).map(x=>({id:nid(x.id),name:x.name,pos:x.position}));
  D.notices=(nc||[]).map(x=>({id:nid(x.id),cat:x.category,title:x.title,body:x.body||'',pin:!!x.pinned,author:x.author?nid(x.author):'',ts:Date.parse(x.created_at),up:Date.parse(x.updated_at)})).sort((a,b)=>(b.pin-a.pin)||(b.ts-a.ts));
- D.prefs={size:rd.size||18,lh:rd.lh||1.9,th:rd.th||'white',font:rd.font||undefined,vol:u.volume==null?70:u.volume,alias:u.aliases||{},fxOff:!!rd.fxOff,bgAuto:!!rd.bgAuto,wpOff:!!rd.wpOff,bgNote:rd.bgNote!==false,rd:Array.isArray(rd.rd)?rd.rd:[],rdAt:rd.rdAt||new Date().toISOString(),fav:Array.isArray(rd.fav)?rd.fav:[],gview:rd.gview==='grid'?'grid':'list'};
+ D.prefs={size:rd.size||18,lh:rd.lh||1.9,th:rd.th||'white',font:rd.font||undefined,vol:u.volume==null?70:u.volume,alias:u.aliases||{},fxOff:!!rd.fxOff,bgAuto:!!rd.bgAuto,wpOff:!!rd.wpOff,bgNote:rd.bgNote!==false,rd:Array.isArray(rd.rd)?rd.rd:[],rdAt:rd.rdAt||new Date().toISOString(),fav:Array.isArray(rd.fav)?rd.fav:[],gview:rd.gview==='grid'?'grid':'list',ctAs:rd.ctAs||''};
  D.prefs.rdNew=!rd.rdAt;
  D.colors=rd.colors||[];
  D.subs=sub.map(x=>nid(x.series_id));
- D.chars=ch.map(c=>({id:nid(c.id),owner:nid(c.owner),name:c.name,link:c.wiki_link||'',img:urlI(c.avatar_path),share:(c.shared_with||[]).map(nid),font:c.font||'',color:c.color||'',tcolor:c.text_color||'',split:c.split_name!==false,quote:c.quote||''}));
+ D.chars=ch.map(c=>({id:nid(c.id),owner:nid(c.owner),name:c.name,link:c.wiki_link||'',img:urlI(c.avatar_path),share:(c.shared_with||[]).map(nid),font:c.font||'',color:c.color||'',tcolor:c.text_color||'',split:c.split_name!==false,quote:c.quote||'',role:c.role||'',world:c.world||'',bio:c.bio||'',theme:c.theme_track?nid(c.theme_track):''}));
  D.tracks=tr.map(t=>({id:nid(t.id),owner:nid(t.owner),name:t.name,path:t.path,src:urlA(t.path),gain:t.gain==null?null:+t.gain}));
  const cmBy={};cm.forEach(c=>{const k=nid(c.episode_id);(cmBy[k]=cmBy[k]||[]).push({id:nid(c.id),kind:c.kind,name:c.display_name,img:urlI(c.avatar_path),text:c.body,d:c.created_at.slice(0,10),ts:Date.parse(c.created_at),au:nid(c.author),mine:nid(c.author)===ME?1:0,cid:c.character_id?nid(c.character_id):null,parent:c.parent?nid(c.parent):null})});
  const epBy={};ep.forEach(e=>{const k=nid(e.series_id);(epBy[k]=epBy[k]||[]).push({id:nid(e.id),title:e.title,st:e.status,d:(e.published_at||e.created_at).slice(0,10),html:e.html,img:urlI(e.thumb_path),cast:(e.cast_ids||[]).map(nid),leads:(e.leads||[]).map(nid),guests:e.guests||[],warns:e.warns||[],bgm:nid(e.bgm)||'',sc:e.scenes||{},rev:e.edit_count||0,ed:e.edited_at||'',pt:e.published_at||'',rel:e.relations||{},pov:e.pov||'',povc:e.pov_char?nid(e.pov_char):'',psc:e.pov_scenes||{},an:e.author_note||'',ts:Date.parse(e.published_at||e.created_at),cm:cmBy[nid(e.id)]||[]})});
  D.series=se.map(s=>({id:nid(s.id),title:s.title,author:nid(s.owner),kind:s.kind,status:s.status,desc:s.description,tags:s.tags||[],core:s.core_tags||[],cast:(s.cast_ids||[]).map(nid),leads:(s.leads||[]).map(nid),guests:s.guests||[],warns:s.warns||[],note:s.notice||'',noteAt:s.notice_at||'',banner:urlI(s.banner_path),bop:s.banner_opacity==null?35:s.banner_opacity,bdir:s.banner_dir==='left'?'left':'right',co:(s.coauthors||[]).map(nid),cover:urlI(s.cover_path),theme:s.theme_track?nid(s.theme_track):'',priv:!!s.hidden,ts:Date.parse(s.created_at)||0,eps:epBy[nid(s.id)]||[]}));
  if(se.length)SPRIV=Object.prototype.hasOwnProperty.call(se[0],'hidden');
  D.drafts=dr.map(d=>({id:nid(d.id),sid:d.target,title:d.title,html:d.html,cast:(d.cast_ids||[]).map(nid),leads:(d.leads||[]).map(nid),guests:d.guests||[],warns:d.warns||[],img:d.thumb_path||'',bgm:nid(d.bgm)||'',sc:d.scenes||{},pov:d.pov||'',povc:d.pov_char?nid(d.pov_char):'',psc:d.pov_scenes||{},an:d.author_note||'',ts:Date.parse(d.updated_at)}));
+ try{D.ct=await ctFetch()}catch(e){console.error(e);D.ct=ctEmpty()}CTON=!!D.ct.on;CTOPEN=!!D.ct.open;ctAt=Date.now();
  db=D;snap=mkSnap();lastLoad=Date.now();setTimeout(fsInit,0);setTimeout(()=>{onTrack();onlUI()},0)}
 
 // ----- 서버로 저장하기 -----
@@ -970,7 +1220,7 @@ function vSet(){vSet0();$('.wrap').insertAdjacentHTML('beforeend',`<h2 class="h2
 <label>링크 <span class="mu">블로그나 콜라주 위키 주소 (선택)</span><input id="plk" maxlength="300" value="${esc((PR[ME]||{}).link||'')}" placeholder="https://"></label>
 <label>프로필 사진<input type="file" id="paf" accept="image/*" onchange="pickP(this)"></label><div id="pfp"></div>
 <div class="acts"><button class="btn" onclick="pfSave()">프로필 저장</button><a class="btn ghost" href="#user-${ME}">내 프로필 보기</a><button class="btn ghost" onclick="logout()">로그아웃</button></div>${isAdm?'<h2 class="h2" style="margin-top:36px">초대 코드 관리</h2><div class="box"><div class="two"><label>사용 가능 횟수<input id="icm" type="number" min="1" max="100" value="1"></label><label>메모 <span class="mu">누구에게 줄 코드인지</span><input id="icn" maxlength="30"></label></div><div class="acts"><button class="btn" onclick="icAdd()">새 코드 만들기</button></div></div><div id="icl" style="margin-top:12px"></div>'+admPanel():''}`);if(isAdm)icLoad();showP()}
-const admPanel=()=>!isAdm?'':`<h2 class="h2" style="margin-top:36px">중요 태그 관리</h2><p class="mu">작품 목록에서 모아볼 수 있는 태그예요. 작가는 여기 있는 태그 중에서 고릅니다.</p>
+const admPanel=()=>!isAdm?'':ctAdmPanel()+`<h2 class="h2" style="margin-top:36px">중요 태그 관리</h2><p class="mu">작품 목록에서 모아볼 수 있는 태그예요. 작가는 여기 있는 태그 중에서 고릅니다.</p>
 <div class="box"><label>새 태그<input id="ctn" maxlength="20" placeholder="예: 판타지"></label><div class="acts"><button class="btn" onclick="ctAdd()">추가</button></div></div>
 <div style="margin-top:10px">${db.core.map(c=>`<div class="dr"><span><b>${esc(c.name)}</b> <span class="mu">${db.series.filter(s=>(s.core||[]).includes(c.name)).length}개 작품</span></span><span><button class="lk" onclick="ctRen('${c.id}')">이름 바꾸기</button> <button class="lk" onclick="ctDel('${c.id}')">삭제</button></span></div>`).join('')||'<p class="mu">아직 중요 태그가 없어요.</p>'}</div>
 <h2 class="h2" style="margin-top:36px">모든 작품 관리</h2><p class="mu">다른 사람의 작품도 고치거나 지울 수 있고, 주인을 바꿀 수 있어요.</p>
@@ -1887,6 +2137,9 @@ ${sh.length?`<h2 class="h2" style="margin-top:28px">나에게 공유된 캐릭�
 <div class="two"><label>퍼스널 색상 <span class="mu">이름에 쓰여요</span><span class="cpk"><input type="color" id="ccl" value="${esc((ed&&ed.color)||'#7f8c8d')}" oninput="hexOut('ccl','cclh');cpv()"><input class="hxi" id="cclh" value="${esc((ed&&ed.color)||'#7f8c8d')}" maxlength="7" spellcheck="false" aria-label="퍼스널 색상 코드" placeholder="#7f8c8d" oninput="hexIn('ccl','cclh',cpv)"><button type="button" class="lk" onclick="$('#ccl').value='#7f8c8d';hexOut('ccl','cclh');cpv()">기본으로</button></span></label>
 <label>대사 글자색<span class="cpk"><input type="color" id="ctc" value="${esc((ed&&ed.tcolor)||'#7f8c8d')}" oninput="hexOut('ctc','ctch');cpv()"><input class="hxi" id="ctch" value="${esc((ed&&ed.tcolor)||'#7f8c8d')}" maxlength="7" spellcheck="false" aria-label="대사 글자색 코드" placeholder="#7f8c8d" oninput="hexIn('ctc','ctch',cpv)"><button type="button" class="lk" onclick="$('#ctc').value='#7f8c8d';hexOut('ctc','ctch');cpv()">기본으로</button></span></label></div>
 <label>대사 글꼴<input type="hidden" id="cft" value="${esc((ed&&ed.font)||'')}"><button type="button" class="btn ghost fbt" id="cfb" style="margin-top:6px;max-width:100%" onclick="fpOpen(this,$('#cft').value,f=>{$('#cft').value=f;cfbUI();cpv()},1)">${SV(ICO.aa)}<span>${esc(fname((ed&&ed.font)||''))}</span></button></label>
+${ctVis()?`<div class="two"><label>신분 <span class="mu">콜라주 학원에서의 신분 · 교사는 강의를 열 수 있어요</span><select id="crl"><option value="">고르지 않음</option>${CTR.map(r=>`<option${ed&&ed.role===r?' selected':''}>${r}</option>`).join('')}</select></label><label>출신 세계 <span class="mu">어느 세계에서 왔나요</span><input id="cwd" maxlength="40" value="${esc((ed&&ed.world)||'')}"></label></div>
+<label>소개 <span class="mu">콜타 프로필에 보여요 · 300자</span><textarea id="cbi" rows="3" maxlength="300">${esc((ed&&ed.bio)||'')}</textarea></label>
+<label>테마곡 <span class="mu">콜타 프로필에서 들을 수 있어요</span><select id="cth"><option value="">없음</option>${db.tracks.map(t=>`<option value="${t.id}"${ed&&ed.theme===t.id?' selected':''}>${esc(t.name)}</option>`).join('')}</select></label>`:''}
 <label>대표 대사 <span class="mu">캐릭터 페이지와 미리보기에 이 말이 쓰여요</span><input id="cqt" maxlength="60" value="${esc((ed&&ed.quote)||'')}" placeholder="${esc(PVS)}" oninput="cpv()"></label>
 <div class="pvx"><span class="mu">미리보기 <span style="opacity:.8">화면 테마에 맞춰 색이 자동으로 조정돼요</span></span><div class="two"><div class="pvsw lt"><span class="lb">밝은 화면</span><p id="cpv1"></p></div><div class="pvsw dk"><span class="lb">어두운 화면</span><p id="cpv2"></p></div></div></div>
 <label class="ck"><input type="checkbox" id="csp"${ed&&ed.split===false?'':' checked'} onchange="cpv()">이름을 성과 이름으로 구분하기</label>
@@ -1905,11 +2158,13 @@ function cpv(){cfbUI();const _f=$('#cft')&&$('#cft').value;if(_f&&FSC[_f]==null)
  if(g){const p=sp?parts(n):{last:'',first:n};g.textContent=sp&&p.last?`@로 부를 때: ${n} / ${p.first} / ${p.last} 중에서 고를 수 있어요`:'@로 부를 때: '+n+' 전체로만 넣을 수 있어요'}}
 function ced(id){const c=db.chars.find(x=>x.id===id&&x.owner===ME);if(!c)return;ceid=id;avData=c.img||'';vChars();window.scrollTo(0,document.body.scrollHeight)}
 const gshare=()=>[...document.querySelectorAll('[name=csh]:checked')].map(e=>e.value);
-function csv(){const n=$('#cn').value.trim(),my=db.chars.filter(c=>c.owner===ME);if(!n){toast('캐릭터 이름을 입력해 주세요');return}const lk=$('#ci').value.trim();if(lk&&!/^https?:\/\//i.test(lk)){toast('링크는 http:// 또는 https:// 로 시작해야 해요');return}let c=ceid&&db.chars.find(x=>x.id===ceid&&x.owner===ME);if(!c){if(my.length>=10){toast('캐릭터는 최대 10명까지 만들 수 있어요');return}c={id:uid('c'),owner:ME};db.chars.push(c)}Object.assign(c,{name:n,link:lk,img:avData,share:gshare(),font:$('#cft').value,color:$('#ccl').value,tcolor:$('#ctc').value,split:$('#csp').checked,quote:$('#cqt').value.trim().slice(0,60)});const fk='char-'+(ceid||'new');if(save()){fdDel(fk);ceid=null;avData='';toast('저장했습니다');vChars()}}
+function csv(){const n=$('#cn').value.trim(),my=db.chars.filter(c=>c.owner===ME);if(!n){toast('캐릭터 이름을 입력해 주세요');return}const lk=$('#ci').value.trim();if(lk&&!/^https?:\/\//i.test(lk)){toast('링크는 http:// 또는 https:// 로 시작해야 해요');return}let c=ceid&&db.chars.find(x=>x.id===ceid&&x.owner===ME);if(!c){if(my.length>=10){toast('캐릭터는 최대 10명까지 만들 수 있어요');return}c={id:uid('c'),owner:ME};db.chars.push(c)}Object.assign(c,{name:n,link:lk,img:avData,share:gshare(),font:$('#cft').value,color:$('#ccl').value,tcolor:$('#ctc').value,split:$('#csp').checked,quote:$('#cqt').value.trim().slice(0,60)});if($('#crl'))Object.assign(c,{role:$('#crl').value,world:$('#cwd').value.trim().slice(0,40),bio:mlt($('#cbi').value).slice(0,300),theme:$('#cth').value});const fk='char-'+(ceid||'new');if(save()){fdDel(fk);ceid=null;avData='';toast('저장했습니다');vChars()}}
 function cdl(id){const c=db.chars.find(x=>x.id===id&&x.owner===ME);if(!c)return;
 if(!confirm('캐릭터 ‘'+c.name+'’을(를) 삭제할까요?\n\n작품의 등장인물 목록에서도 빠지고 되돌릴 수 없어요.\n이 캐릭터로 쓴 RP 댓글은 그대로 남아요.'))return;
 db.chars=db.chars.filter(x=>x.id!==id);db.series.forEach(s=>s.eps.forEach(e=>{e.cast=(e.cast||[]).filter(x=>x!==id)}));save();toast('캐릭터를 삭제했어요');ceid=null;avData='';vChars()}
-function vChar(id){const c=db.chars.find(x=>x.id===id);if(!c)return vHome();const L=db.series.filter(s=>castL(s).some(c=>c.id===id)&&!blk(s));app.innerHTML=`<div class="wrap"><div class="sh">${av(c.img,c.name).replace('class="av"','class="av lgav"')}<div><h1 style="${chStyle(c.id)}">${esc(c.name)}</h1><p class="mu mrow">${uchip(c.owner)}<span>의 캐릭터${(c.share||[]).length?' · RP 공유: '+(c.share||[]).map(u=>esc(pn(u))).join(', '):''}</span></p>${c.quote||c.font||c.tcolor?`<p class="cq" style="${c.font?`font-family:'${esc(c.font)}',serif;${fsCss(c.font)}`:''}${cvar(c.tcolor)}">“${esc(c.quote||PVS)}”</p>`:''}${lnk(c)?`<div class="acts">${lnk(c)}</div>`:''}</div></div><div class="box" style="margin:0 0 24px"><label>이 캐릭터의 내 별명 <span class="mu">내 화면의 소설에서만 이 이름으로 보여요</span><input id="al" maxlength="20" value="${esc((db.prefs.alias||{})[c.id]||'')}"></label><div class="acts"><button class="btn" onclick="asv('${c.id}')">별명 저장</button></div></div><h2 class="h2">등장하는 작품 ${L.length}개</h2><div>${L.map(row).join('')||'<p class="mu">아직 이 캐릭터가 등장하는 작품이 없습니다.</p>'}</div>${chCmx(id)}</div>`}
+function vChar(id){const c=db.chars.find(x=>x.id===id);if(!c)return vHome();const L=db.series.filter(s=>castL(s).some(c=>c.id===id)&&!blk(s));
+ if(ctVis()){ctStale();app.innerHTML=`<div class="wrap ctw">${ctProfile(c,L)}<details class="box" style="margin:8px 0 24px"><summary class="mu" style="cursor:pointer;padding:12px 0 4px">이 캐릭터의 내 별명 정하기</summary><label>이 캐릭터의 내 별명 <span class="mu">내 화면의 소설에서만 이 이름으로 보여요</span><input id="al" maxlength="20" value="${esc((db.prefs.alias||{})[c.id]||'')}"></label><div class="acts"><button class="btn" onclick="asv('${c.id}')">별명 저장</button></div></details></div>`;if(ctAud&&ctAudId)ctProfMusic();return}
+ app.innerHTML=`<div class="wrap"><div class="sh">${av(c.img,c.name).replace('class="av"','class="av lgav"')}<div><h1 style="${chStyle(c.id)}">${esc(c.name)}</h1><p class="mu mrow">${uchip(c.owner)}<span>의 캐릭터${(c.share||[]).length?' · RP 공유: '+(c.share||[]).map(u=>esc(pn(u))).join(', '):''}</span></p>${c.quote||c.font||c.tcolor?`<p class="cq" style="${c.font?`font-family:'${esc(c.font)}',serif;${fsCss(c.font)}`:''}${cvar(c.tcolor)}">“${esc(c.quote||PVS)}”</p>`:''}${lnk(c)?`<div class="acts">${lnk(c)}</div>`:''}</div></div><div class="box" style="margin:0 0 24px"><label>이 캐릭터의 내 별명 <span class="mu">내 화면의 소설에서만 이 이름으로 보여요</span><input id="al" maxlength="20" value="${esc((db.prefs.alias||{})[c.id]||'')}"></label><div class="acts"><button class="btn" onclick="asv('${c.id}')">별명 저장</button></div></div><h2 class="h2">등장하는 작품 ${L.length}개</h2><div>${L.map(row).join('')||'<p class="mu">아직 이 캐릭터가 등장하는 작품이 없습니다.</p>'}</div>${chCmx(id)}</div>`}
 function chCm(id){const o=[];db.series.forEach(s=>{if(blk(s))return;pub(s).forEach(e=>(e.cm||[]).forEach(m=>{if(m.cid===id)o.push({s,e,m})}))});
  return o.sort((a,b)=>(b.m.ts||0)-(a.m.ts||0))}
 const CHP=12;let chp=1;
@@ -1927,10 +2182,11 @@ function vSet0(){const st=db.set;app.innerHTML=`<div class="wrap"><h1>보기 설
 <label class="ck"><input type="checkbox" id="nte"${ntP().eps!==false?' checked':''} onchange="sset()">구독한 작품에 새 회차가 올라오면 알림</label>
 <label class="ck"><input type="checkbox" id="ntn"${ntP().snote!==false?' checked':''} onchange="sset()">구독한 작품에 작품 공지가 올라오면 알림</label>
 <label class="ck"><input type="checkbox" id="ntm"${ntP().mych!==false?' checked':''} onchange="sset()">내 캐릭터가 나오는 회차에 RP 댓글이 올라오면 알림 <span class="mu">등장인물로 넣어 둔 내 캐릭터가 있는 회차예요. 내가 쓴 RP 댓글은 빼고요</span></label>
+${ctVis()?`<label class="ck"><input type="checkbox" id="ntk"${ntP().ct!==false?' checked':''} onchange="sset()">콜타 알림 <span class="mu">내 캐릭터에게 온 댓글·답글·방명록·편지, 내 강의에 달린 강의평</span></label>`:''}
 <label class="ck"><input type="checkbox" id="ntp"${ntP().rpc!==false?' checked':''} onchange="sset()">함께 쓰는 캐릭터로 RP 댓글이 올라오면 알림 <span class="mu">RP 함께 쓰기로 같이 쓰는 캐릭터에 한해서예요</span></label>
 <label class="ck"><input type="checkbox" id="ntr"${ntP().rep!==false?' checked':''} onchange="sset()">내 댓글에 답글이 달리면 알림 <span class="mu">내가 내 댓글에 단 답글은 알리지 않아요</span></label>
 <label>내 작품에 달린 댓글 알림<select id="ntc" onchange="sset()">${[['all','모든 댓글'],['rp','RP 댓글만'],['normal','RP가 아닌 댓글만'],['none','받지 않기']].map(o=>`<option value="${o[0]}"${ntP().cm===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></label></div>`}
-function sset0(){const nt=Object.assign(ntP(),{eps:$('#nte').checked,snote:$('#ntn')?$('#ntn').checked:true,cm:$('#ntc').value,rep:$('#ntr').checked,rpc:$('#ntp')?$('#ntp').checked:true,mych:$('#ntm')?$('#ntm').checked:true});
+function sset0(){const nt=Object.assign(ntP(),{eps:$('#nte').checked,snote:$('#ntn')?$('#ntn').checked:true,cm:$('#ntc').value,rep:$('#ntr').checked,rpc:$('#ntp')?$('#ntp').checked:true,mych:$('#ntm')?$('#ntm').checked:true,ct:$('#ntk')?$('#ntk').checked:ntP().ct!==false});
  db.prefs.fxOff=$('#sfx')?$('#sfx').checked:!!db.prefs.fxOff;document.body.classList.toggle('fxoff',!!db.prefs.fxOff);
  db.prefs.bgAuto=$('#sba')?$('#sba').checked:!!db.prefs.bgAuto;
  db.prefs.wpOff=$('#swp')?!$('#swp').checked:!!db.prefs.wpOff;
@@ -2283,12 +2539,14 @@ function nitems(){const n=ntP(),t0=nTs(n.seen),c0=nTs(n.clr),out=[],seen=new Set
    (e.cm||[]).forEach(m=>{if(m.mine||m.kind!=='rp')return;if(m.cid&&mine.has(m.cid))return;
     if(seen.has('rc'+m.id))return;
     add({k:'m'+m.id,ts:m.ts,t:`${m.name}: ${m.text.slice(0,50)}`,sub:`내 캐릭터(${on.map(id=>(chById(id)||{}).name).filter(Boolean).join(', ')})가 나오는 회차에 RP 댓글 · ${s.title} · ${e.title}`,href:`#read-${s.id}-${e.id}`,img:m.img,name:m.name})})})})}
+ if(n.ct!==false&&ctVis())ctNotes(add);
  return out.sort((a,b)=>b.ts-a.ts).slice(0,200)}
 const nUnread=()=>nitems().filter(x=>x.nw).length;
 function hh(){const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.getBoundingClientRect().height+'px')}
 addEventListener('resize',hh);
-const NVM={home:'home',series:'home',read:'home',mine:'mine',write:'mine',rev:'mine',edit:'mine',cast:'mine',new:'mine',chars:'chars',char:'chars',music:'music',notices:'notices',notice:'notices',settings:'settings'};
+const NVM={home:'home',series:'home',read:'home',mine:'mine',write:'mine',rev:'mine',edit:'mine',cast:'mine',new:'mine',chars:'chars',char:'chars',music:'music',notices:'notices',notice:'notices',settings:'settings',colta:'colta'};
 function navUI(){const k=NVM[(location.hash.slice(1)||'home').split('-')[0]]||'';
+ const cn=document.querySelector('.hd nav>a[data-nv="colta"]');if(cn)cn.hidden=!ctVis();
  document.querySelectorAll('.hd nav>a[data-nv]').forEach(a=>{const on=a.dataset.nv===k;a.classList.toggle('on',on);
   if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function bellUI(){const b=$('#bl');if(!b||!b.classList)return;const k=ME?nUnread():0;b.innerHTML=SV(ICO.bell)+(k?`<span class="nb">${k>99?'99+':k}</span>`:'')}
@@ -2381,6 +2639,7 @@ function actTxt(){const p=(location.hash.slice(1)||'home').split('-'),s=p[1]&&fi
   case 'alerts':return '알림 보는 중';
   case 'mine':return '내 작품 보는 중';
   case 'settings':return '설정 중';
+  case 'colta':return CTOPEN?'콜타 구경 중':'작품 둘러보는 중';
   default:return '작품 둘러보는 중'}}
 function onJoin(){if(!sb||!ME||ch)return;try{onp=localStorage.getItem('cn-side')!=='0'&&innerWidth>=900}catch(e){onp=innerWidth>=900}
 
@@ -2434,8 +2693,479 @@ function verUI(){const f=$('#vr');if(f)f.innerHTML=`라이브러리 오브 콜�
 function verShow(){if($('#upb'))return;const d=document.createElement('div');d.className='upb';d.id='upb';
  d.innerHTML=`<span>사이트가 새로 바뀌었어요(v${VER} 이후). 새로고침하면 바뀐 내용이 보여요.</span><button type="button" class="go" onclick="location.reload()">새로고침</button><button type="button" onclick="this.parentNode.remove()">나중에</button>`;
  document.body.insertBefore(d,document.body.firstChild);hh()}
-function route(){if(!ME){vAuth();return}drRun();wpClose();document.body.classList.remove('rview','ruih');ruiY=0;clearTimeout(ruiT);const p=(location.hash.slice(1)||'home').split('-');if(p[0]!=='read'&&p[0]!=='series')bgStop();if(p[0]!=='rev')rev=null;if(p[0]!=='read'){rcid=null;wpLast=''}if(p[0]!=='notice'&&p[0]!=='notices')nedit=null;pvClose();
-const m={series:()=>{if(ordS&&ordS!==p[1])ordS=null;vSeries(p[1])},read:()=>vRead(p[1],p[2]),write:()=>vWrite(p[1],p[2]),rev:()=>vRev(p[1],p[2]),edit:()=>vEdit(p[1]),new:()=>vNew(p[1]),chars:()=>{ceid=null;avData='';vChars()},char:()=>{if(chc!==p[1]){chc=p[1];chp=1}vChar(p[1])},user:()=>vUser(p[1]),cast:()=>vCast(p[1],p[2]),settings:vSet,music:vMusic,alerts:vAlerts,notices:vNotices,notice:()=>vNotice(p[1]),mine:vMine};
+// ===================== 콜타 (콜라주타임) — 캐릭터로만 쓰는 학원 커뮤니티 =====================
+// 좋아요·팔로우는 두지 않습니다 (서로를 숫자로 재는 기능은 넣지 않는 것이 원칙).
+const CTB=[['free','자유게시판','무엇이든 자유롭게 이야기해요'],['anon','익명게시판','이름 없이 쓰는 곳이에요. 누가 썼는지는 관리자만 알 수 있어요'],['job','구인·아르바이트','일손이 필요하거나 일을 찾을 때'],['club','동아리 홍보','동아리 소개와 부원 모집'],['council','학생회 공지','학생회의 공지와 안내']];
+const CTR=['학생','교사','기타'];
+const ctBn=b=>b==='sns'?'게시물':((CTB.find(x=>x[0]===b)||[,''])[1]);
+const CTI={msg:`<path d='M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z'/>`,mail:`<rect x='3' y='5' width='18' height='14' rx='2'/><path d='m3 7 9 6 9-6'/>`,flag:`<path d='M5 21V4'/><path d='M5 4h11l-1.5 4L16 12H5'/>`,grid:`<rect x='3' y='3' width='7' height='7'/><rect x='14' y='3' width='7' height='7'/><rect x='3' y='14' width='7' height='7'/><rect x='14' y='14' width='7' height='7'/>`,book:`<path d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z'/><path d='M4 19.5V21h16'/>`,pen2:`<path d='M12 20h9'/><path d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z'/>`,
+ cap:`<path d='m2.5 9.5 9.5-5 9.5 5-9.5 5z'/><path d='M6.5 11.6v4.4c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.4'/><path d='M21.5 9.5v5'/>`,
+ bowl:`<path d='M3.5 11h17a8.5 8.5 0 0 1-17 0z'/><path d='M8 7.8c0-1.2 1-1.5 1-2.7M12 7.8c0-1.2 1-1.5 1-2.7M16 7.8c0-1.2 1-1.5 1-2.7'/>`,
+ star:`<path d='m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z'/>`,
+ clock:`<circle cx='12' cy='12' r='8.5'/><path d='M12 7.5V12l3 2'/>`,
+ room:`<path d='M12 21s-6.5-5.4-6.5-11a6.5 6.5 0 0 1 13 0c0 5.6-6.5 11-6.5 11z'/><circle cx='12' cy='10' r='2.3'/>`,
+ cal:`<rect x='3.5' y='5' width='17' height='15' rx='2'/><path d='M3.5 10h17M8 3v4M16 3v4'/>`,
+ cl:`<path d='m14.5 6-6 6 6 6'/>`,cr:`<path d='m9.5 6 6 6-6 6'/>`};
+let CTON=false,CTOPEN=false,ctAt=0,ctLim=20,ctRe=null,ctEd=null,ctImg=[],ctTab='',ctAud=null,ctAudId='',ctAudAt='',ctGre=null,ctPq='',ctRoleF='',ctLq='',ctStar=0,ctLastH='',ctSlots=null,ctMImg=null;
+const ctEmpty=()=>({on:false,open:false,posts:[],cm:[],an:{},guest:[],st:[],let:[],rep:[],lec:[],enr:[],rev:[],menu:[],mw:new Set()});
+// 콜타가 보이는지: 표가 준비되어 있고, 관리자이거나 모두에게 열렸을 때
+const ctVis=()=>CTON&&(isAdm||CTOPEN);
+
+// ----- 날짜 (한국 시간 그대로, 서버 시간대와 상관없이) -----
+const ctYmd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ctDay=s=>{const p=String(s||'').split('-').map(Number);return new Date(p[0]||2000,(p[1]||1)-1,p[2]||1)};
+const ctPlus=(s,n)=>{const d=ctDay(s);d.setDate(d.getDate()+n);return ctYmd(d)};
+const ctMon=s=>{const d=ctDay(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return ctYmd(d)};
+const ctToday=()=>ctYmd(new Date());
+const CTW=['월','화','수','목','금','토','일'];
+const ctDow=s=>(ctDay(s).getDay()+6)%7;
+const ctMD=s=>{const d=ctDay(s);return (d.getMonth()+1)+'월 '+d.getDate()+'일'};
+const ctMDW=s=>ctMD(s)+' ('+CTW[ctDow(s)]+')';
+const ctHk=s=>String(s).replace(/-/g,'');
+const ctHd=k=>/^\d{8}$/.test(k||'')?k.slice(0,4)+'-'+k.slice(4,6)+'-'+k.slice(6):'';
+
+// ----- 불러오기 -----
+const ctMenuRow=m=>({id:nid(m.id),day:m.day,meal:m.meal,items:(m.items||[]).filter(Boolean),note:m.note||'',img:urlI(m.image),au:nid(m.author),ts:Date.parse(m.updated_at||m.created_at)||0});
+async function ctFetch(){
+ // 스위치 표부터 본다. 없으면 아직 upgrade-25.sql 을 안 돌린 것이라 나머지는 묻지 않는다
+ const fl=await sb.from('site_flags').select('*');if(fl.error)return ctEmpty();
+ const day=new Date(Date.now()-864e5).toISOString(),q=t=>sb.from(t).select('*'),t0=ctToday(),m0=ctPlus(ctMon(t0),-35),m1=ctPlus(ctMon(t0),41);
+ const R=await Promise.all([sb.from('ct_posts').select('*').order('created_at',{ascending:false}).limit(1000),sb.from('ct_comments').select('*').order('created_at'),q('ct_anon'),sb.from('ct_guest').select('*').order('created_at',{ascending:false}),sb.from('ct_status').select('*').gte('created_at',day).order('created_at',{ascending:false}),sb.from('ct_letters').select('*').order('created_at'),isAdm?sb.from('ct_reports').select('*').order('created_at',{ascending:false}):Promise.resolve({data:[]}),sb.from('ct_lectures').select('*').order('created_at'),q('ct_enroll'),sb.from('ct_reviews').select('*').order('created_at',{ascending:false}),sb.from('ct_menus').select('*').gte('day',m0).lte('day',m1)]);
+ if(R.some(r=>r.error))return ctEmpty();
+ const [po,cm,an,gu,st,le,rp,lc,en,rv,mn]=R.map(r=>r.data||[]),T=x=>Date.parse(x)||0,o=ctEmpty();o.on=true;
+ const f=(fl.data||[]).find(x=>x.key==='colta_open');o.open=!!(f&&f.value===true);
+ o.posts=po.map(p=>({id:nid(p.id),b:p.board,c:nid(p.character_id),au:nid(p.author),t:p.title||'',x:p.body||'',im:(p.images||[]).map(urlI).filter(Boolean),mu:p.menu_id?nid(p.menu_id):'',ts:T(p.created_at),up:T(p.updated_at)}));
+ o.cm=cm.map(m=>({id:nid(m.id),p:nid(m.post_id),c:nid(m.character_id),au:nid(m.author),n:m.anon_no==null?null:m.anon_no,par:nid(m.parent),x:m.body,ts:T(m.created_at),up:T(m.updated_at)}));
+ an.forEach(a=>{o.an[(a.kind==='post'?'p':'c')+nid(a.row_id)]={c:nid(a.character_id),au:nid(a.author)}});
+ o.guest=gu.map(g=>({id:nid(g.id),tg:nid(g.target),c:nid(g.character_id),au:nid(g.author),par:nid(g.parent),x:g.body,ts:T(g.created_at),up:T(g.updated_at)}));
+ o.st=st.map(s=>({id:nid(s.id),c:nid(s.character_id),au:nid(s.author),x:s.body,ts:T(s.created_at)}));
+ o.let=le.map(l=>({id:nid(l.id),f:nid(l.from_char),t:nid(l.to_char),au:nid(l.author),x:l.body,ts:T(l.created_at),rd:l.read_at?T(l.read_at):0}));
+ o.rep=rp.map(r=>({id:nid(r.id),k:r.kind,r:nid(r.row_id),by:nid(r.reporter),why:r.reason||'',ts:T(r.created_at)}));
+ o.lec=lc.map(l=>({id:nid(l.id),t:l.teacher?nid(l.teacher):'',au:nid(l.author),title:l.title||'',room:l.room||'',info:l.info||'',slots:ctSlotsOk(l.slots),ts:T(l.created_at),up:T(l.updated_at)}));
+ o.enr=en.map(e=>({l:nid(e.lecture_id),c:nid(e.character_id),au:nid(e.author),ts:T(e.created_at)}));
+ o.rev=rv.map(r=>({id:nid(r.id),l:nid(r.lecture_id),c:nid(r.character_id),au:nid(r.author),stars:Math.max(1,Math.min(5,r.stars|0)),x:r.body||'',ts:T(r.created_at),up:T(r.updated_at)}));
+ o.menu=mn.map(ctMenuRow);
+ for(let w=m0;w<=m1;w=ctPlus(w,7))o.mw.add(w);
+ // 불러온 범위 밖의 식단을 이야기한 글이 있으면 그 식단만 따로 가져온다
+ const miss=[...new Set(o.posts.map(p=>p.mu).filter(id=>id&&!o.menu.some(m=>m.id===id)))];
+ if(miss.length){const r=await sb.from('ct_menus').select('*').in('id',miss);if(!r.error)o.menu=o.menu.concat((r.data||[]).map(ctMenuRow))}
+ return o}
+async function ctLoad(){try{const o=await ctFetch();db.ct=o;CTON=!!o.on;CTOPEN=!!o.open}catch(e){console.error(e)}ctAt=Date.now();navUI()}
+function ctStale(){if(!ME||Date.now()-ctAt<30000)return;const h=location.hash;ctAt=Date.now();ctLoad().then(()=>{if(location.hash===h&&/^#(colta|char-)/.test(h))ctRender(1)})}
+function ctRender(keep){const y=scrollY;route();if(keep)scrollTo(0,y)}
+async function ctBusy(fn,msg,go){try{await fn();await ctLoad();if(msg)toast(msg);const g=typeof go==='function'?go():go;if(g!=null&&location.hash!=='#'+g){location.hash=g;return}ctRender(1)}catch(e){console.error(e);toast('실패했어요: '+((e&&e.message)||e))}}
+async function ctTry(q){try{await ok(q)}catch(e){console.error(e);toast('실패했어요: '+((e&&e.message)||e));await ctLoad();ctRender(1)}}
+
+// ----- 누가 쓰는지 -----
+const ctMine=()=>myChars();
+const ctCan=cid=>!!cid&&ctMine().some(c=>c.id===cid);
+function ctMe(){const L=ctMine();return L.find(c=>c.id===db.prefs.ctAs)||L[0]||null}
+function ctAs(id){if(!ctCan(id))return;db.prefs.ctAs=id;save();ctRe=null;ctGre=null;ctRender(1)}
+function ctNoChar(){toast('콜타에서는 캐릭터로만 활동할 수 있어요. 캐릭터를 먼저 만들어 주세요')}
+const ctP=id=>db.ct.posts.find(p=>p.id===id);
+const ctOwnP=p=>!!p&&(p.b==='anon'?((db.ct.an['p'+p.id]||{}).au===ME):p.au===ME);
+const ctOwnC=m=>!!m&&(m.n!=null?((db.ct.an['c'+m.id]||{}).au===ME):m.au===ME);
+const ctOwnG=g=>!!g&&g.au===ME;
+function ctAv(cid,sz){const c=chById(cid),s=sz||38,st=`width:${s}px;height:${s}px;font-size:${Math.round(s*.4)}px`;
+ if(!c)return `<span class="av" style="${st};background:var(--line);color:var(--mute)">?</span>`;
+ return IMG.test(c.img||'')?`<img class="av" src="${c.img}" alt="" style="${st}">`:`<span class="av" style="${st}${c.color?';background:'+esc(c.color):''}">${esc(c.name.slice(0,1))}</span>`}
+const ctAnonAv=sz=>`<span class="av ctan" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.42)}px">?</span>`;
+const ctNm=cid=>{const c=chById(cid);return c?`<a class="ctnm" href="#char-${c.id}" style="${chStyle(c.id)}">${esc(c.name)}</a>`:'<span class="ctnm mu">(지워진 캐릭터)</span>'};
+const ctRole=c=>c&&(c.role||c.world)?`<span class="ctrl">${[c.role,c.world].filter(Boolean).map(esc).join(' · ')}</span>`:'';
+const ctWho=k=>{const a=isAdm&&db.ct.an[k];return a?`<span class="bd2 who" title="관리자에게만 보여요">${esc((chById(a.c)||{name:'?'}).name)} · ${esc(pn(a.au))}</span>`:''};
+const ctTxt=x=>esc(x||'');
+const ctCms=pid=>db.ct.cm.filter(m=>m.p===pid);
+const ctStOf=cid=>db.ct.st.filter(s=>s.c===cid&&Date.now()-s.ts<864e5);
+const ctUnread=()=>db.ct.let.filter(l=>ctCan(l.t)&&!l.rd&&l.au!==ME).length;
+
+// ----- 공통 머리 -----
+function ctHead(tab){const me=ctMe(),L=ctMine(),u=ctUnread(),rp=isAdm?db.ct.rep.length:0,T=(k,h,t,x)=>`<a href="${h}"${tab===k?' class="on" aria-current="page"':''}>${t}${x||''}</a>`;
+ return `<div class="cth"><a class="ctlogo" href="#colta">콜타<span>콜라주타임</span></a>
+${me?`<label class="ctas">${ctAv(me.id,28)}<span class="mu">활동 캐릭터</span><select aria-label="활동할 캐릭터" onchange="ctAs(this.value)">${L.map(c=>`<option value="${c.id}"${c.id===me.id?' selected':''}>${esc(c.name)}${c.owner!==ME?' (함께 쓰기)':''}</option>`).join('')}</select></label>`:`<a class="btn ghost" href="#chars">캐릭터 만들기</a>`}</div>
+${!CTOPEN?'<p class="ctadm">지금은 관리자에게만 보여요. 설정 맨 아래 ‘콜타’에서 모두에게 열 수 있어요.</p>':''}
+<nav class="ctn" aria-label="콜타 메뉴">${T('feed','#colta','피드')}${T('board','#colta-board-free','게시판')}${T('lec','#colta-lectures','강의')}${T('menu','#colta-menu','학식')}${T('letters','#colta-letters','편지',u?`<span class="ctnb">${u}</span>`:'')}${T('people','#colta-people','캐릭터')}${isAdm?T('reports','#colta-reports','신고',rp?`<span class="ctnb">${rp}</span>`:''):''}</nav>
+${me?'':'<p class="ctwarn">콜타에서는 캐릭터로만 글을 쓸 수 있어요. 구경은 자유롭게 할 수 있고, 글을 쓰려면 캐릭터를 먼저 만들어 주세요.</p>'}`}
+
+function vColta(a,b,c){ctStale();ctAudStop();
+ if(!db.ct||!db.ct.on){if(!isAdm)return vHome();app.innerHTML=`<div class="wrap"><h1>콜타</h1><p class="mu">콜타를 열려면 Supabase에서 <b>upgrade-25.sql</b>을 한 번 실행해야 해요.</p></div>`;return}
+ if(!ctVis())return vHome();
+ const V={'':ctFeedV,board:()=>ctBoardV(b),post:()=>ctPostV(b),write:()=>ctWriteV(b,null,c),edit:()=>ctWriteV(null,b),letters:ctLettersV,letter:()=>ctLetterV(b,c),people:ctPeopleV,reports:ctReportsV,lectures:ctLecV,lecture:()=>ctLecOneV(b),lecnew:()=>ctLecFormV(''),lecedit:()=>ctLecFormV(b),menu:()=>ctMenuV(b)};
+ (V[a||'']||ctFeedV)()}
+
+// ----- 피드 -----
+function ctStrip(){const me=ctMe();
+ const ids=[...new Set(db.ct.st.filter(s=>Date.now()-s.ts<864e5).map(s=>s.c))].filter(id=>chById(id)&&(!me||id!==me.id));
+ ids.sort((x,y)=>ctStOf(y)[0].ts-ctStOf(x)[0].ts);
+ const meSt=me?ctStOf(me.id):[];
+ return `<div class="ctsts" aria-label="근황">${me?`<button type="button" class="csti me" onclick="ctStOpen('${me.id}',this)"><span class="cstr${meSt.length?' on':''}">${ctAv(me.id,52)}<b class="cstp" aria-hidden="true">+</b></span><span>${meSt.length?'내 근황':'근황 남기기'}</span></button>`:''}${ids.map(id=>`<button type="button" class="csti" onclick="ctStOpen('${id}',this)"><span class="cstr on">${ctAv(id,52)}</span><span style="${chStyle(id)}">${esc(chById(id).name)}</span></button>`).join('')}${!ids.length&&!me?'<p class="mu">아직 오늘 올라온 근황이 없어요.</p>':''}</div>`}
+function ctStOpen(cid,an){const c=chById(cid);if(!c)return;const L=ctStOf(cid),mine=ctCan(cid);
+ const o=pop('ctso',esc(c.name)+'의 근황',`${L.map(s=>`<div class="ctsr"><p>${ctTxt(s.x)}</p><p class="mu">${ago(s.ts)}${(s.au===ME||mine||isAdm)?` · <button type="button" class="lk" onclick="ctStDel('${s.id}')">지우기</button>`:''}</p></div>`).join('')||'<p class="mu">하루 안에 남긴 근황이 없어요.</p>'}
+${mine?`<label class="ctsl">새 근황 <span class="mu">하루 동안만 보여요 · 80자</span><input id="ctsi" maxlength="80" placeholder="기숙사 정전됨…" onkeydown="if(event.key==='Enter'){event.preventDefault();ctStAdd('${cid}')}"></label><div class="acts"><button class="btn" onclick="ctStAdd('${cid}')">남기기</button></div>`:`<div class="acts"><a class="btn ghost" href="#char-${cid}" onclick="pClose()">프로필 보기</a></div>`}`,an);
+ const i=o.querySelector('#ctsi');if(i)setTimeout(()=>i.focus(),30)}
+function ctStAdd(cid){const i=$('#ctsi'),v=(i&&i.value||'').trim();if(!v){toast('근황을 적어 주세요');return}if(!ctCan(cid))return;pClose();
+ ctBusy(()=>ok(sb.from('ct_status').insert({id:rid(),character_id:cid,author:UID,body:v.slice(0,80)})),'근황을 남겼어요')}
+function ctStDel(id){pClose();ctBusy(()=>ok(sb.from('ct_status').delete().eq('id',id)),'근황을 지웠어요')}
+// 오늘의 학식 한 줄 (피드 맨 위)
+function ctTodayMeal(){const t=ctToday(),L=['조식','중식','석식'].map(k=>ctMenuAt(t,k)).filter(Boolean);if(!L.length)return '';
+ return `<a class="cttm" href="#colta-menu-${ctHk(t)}">${SV(CTI.bowl)}<span><b>오늘의 학식</b>${L.map(m=>`<span><i>${esc(m.meal)}</i> ${esc(m.items.slice(0,3).join(' · '))}${m.items.length>3?' 외':''}</span>`).join('')}</span></a>`}
+function ctFeedV(){const me=ctMe(),L=db.ct.posts.filter(p=>p.b==='sns'&&chById(p.c));
+ app.innerHTML=`<div class="wrap ctw">${ctHead('feed')}${ctStrip()}${ctTodayMeal()}
+<div class="ctbar"><div><h1 class="cth1">피드</h1><p class="mu">캐릭터들이 올린 게시물이에요.</p></div>${me?`<a class="btn" href="#colta-write-sns">${SV(CTI.pen2)} 새 게시물</a>`:''}</div>
+<div class="ctfd">${L.slice(0,ctLim).map(ctCard).join('')||'<p class="ctem">아직 게시물이 없어요. 첫 게시물을 올려 보세요.</p>'}</div>
+${L.length>ctLim?`<div class="acts" style="justify-content:center"><button class="btn ghost" onclick="ctLim+=20;ctRender(1)">더 보기</button></div>`:''}</div>`}
+function ctImgs(p,full){if(!p.im.length)return '';
+ return `<div class="ctim n${Math.min(p.im.length,4)}${full?' full':''}">${p.im.map((u,i)=>`<img class="zoomable" src="${u}" alt="${esc((chById(p.c)||{name:''}).name)}의 사진 ${i+1}" loading="lazy">`).join('')}</div>`}
+function ctCard(p){const n=ctCms(p.id).length,c=chById(p.c),long=p.x.length>260;
+ return `<article class="ctp"><div class="ctph"><a href="#char-${p.c}" class="ctpa">${ctAv(p.c,40)}</a><div class="ctpn">${ctNm(p.c)}${ctRole(c)}</div><span class="mu ctt">${ago(p.ts)}</span></div>
+${ctImgs(p)}<div class="ctpb">${ctMenuChip(p.mu)}${p.x?`<p class="ctx">${ctTxt(long?p.x.slice(0,260)+'…':p.x)}${long?` <a class="lk" href="#colta-post-${p.id}">더 보기</a>`:''}</p>`:''}
+<div class="ctac"><a class="ctcm" href="#colta-post-${p.id}">${SV(CTI.msg)}<span>${n?'댓글 '+n:'댓글'}</span></a></div></div></article>`}
+
+// ----- 게시판 -----
+function ctBoardV(b){if(!CTB.some(x=>x[0]===b))b='free';const B=CTB.find(x=>x[0]===b),me=ctMe();
+ const L=db.ct.posts.filter(p=>p.b===b&&(b==='anon'||chById(p.c)));
+ app.innerHTML=`<div class="wrap ctw">${ctHead('board')}
+<div class="ctbs" role="tablist" aria-label="게시판">${CTB.map(x=>`<a role="tab" aria-selected="${x[0]===b}" class="chip${x[0]===b?' on':''}" href="#colta-board-${x[0]}">${esc(x[1])}</a>`).join('')}</div>
+<div class="ctbar"><div><h1 class="cth1">${esc(B[1])}</h1><p class="mu">${esc(B[2])}</p></div>${me?`<a class="btn" href="#colta-write-${b}">${SV(CTI.pen2)} 글쓰기</a>`:''}</div>
+<div class="ctl">${L.slice(0,ctLim).map(ctRow).join('')||'<p class="ctem">아직 글이 없어요. 첫 글을 남겨 보세요.</p>'}</div>
+${L.length>ctLim?`<div class="acts" style="justify-content:center"><button class="btn ghost" onclick="ctLim+=20;ctRender(1)">더 보기</button></div>`:''}</div>`}
+function ctRow(p){const n=ctCms(p.id).length,an=p.b==='anon',m=ctMenuById(p.mu);
+ return `<a class="ctr" href="#colta-post-${p.id}"><div class="ctrb"><b>${esc(p.t||(p.b==='sns'?p.x.slice(0,40):'')||'(제목 없음)')}</b><p>${ctTxt(p.x.slice(0,90))}</p>
+<span class="ctrm">${an?'<span>익명</span>':`<span style="${chStyle(p.c)}">${esc((chById(p.c)||{name:'?'}).name)}</span>`}<span>${ago(p.ts)}</span>${m?`<span class="ctk ctmt">${SV(CTI.bowl)}${ctDay(m.day).getMonth()+1}/${ctDay(m.day).getDate()} ${esc(m.meal)}</span>`:''}${n?`<span class="ctk">${SV(CTI.msg)}${n}</span>`:''}</span></div>${p.im[0]?`<img class="ctth" src="${p.im[0]}" alt="" loading="lazy">`:''}</a>`}
+
+// ----- 글 보기 -----
+function ctThread(pid){const L=ctCms(pid),mp={};L.forEach(m=>{mp[m.id]=m});
+ const top=m=>{let x=m,g=0;while(x.par&&mp[x.par]&&g++<60)x=mp[x.par];return x};
+ return L.filter(m=>!m.par||!mp[m.par]).map(t=>({m:t,k:L.filter(x=>x!==t&&top(x)===t).sort((a,b)=>a.ts-b.ts)}))}
+const ctCmName=m=>m.n!=null?(m.n===0?'<b class="ctnm ctop">글쓴이</b>':`<b class="ctnm">익명${m.n}</b>`):ctNm(m.c);
+const ctCmPlain=m=>m.n!=null?(m.n===0?'글쓴이':'익명'+m.n):((chById(m.c)||{name:'?'}).name);
+function ctCm1(p,m,to){const mine=ctOwnC(m),canDel=mine||isAdm||(p.b!=='anon'&&p.au===ME),ed=ctEd&&ctEd.k==='c'&&ctEd.id===m.id;
+ return `<div class="cm${mine?' me':''}">${m.par?`<span class="rpa" title="${to?esc(to)+'에게 단 답글':'답글'}">${SV(ICO.upto)}</span>`:''}${m.n!=null?ctAnonAv(34):`<a href="#char-${m.c}">${ctAv(m.c,34)}</a>`}<div style="flex:1;min-width:0"><div class="cmh">${ctCmName(m)}${to?`<span class="rpto">${SV(ICO.reply)}${esc(to)}</span>`:''}${ctWho('c'+m.id)}<span class="mu"> ${ago(m.ts)}</span></div>
+${ed?`<textarea id="ctee" rows="3" maxlength="1000" aria-label="댓글 고치기">${esc(m.x)}</textarea><div class="acts"><button class="btn" onclick="ctCmSave('${m.id}')">저장</button><button class="btn ghost" onclick="ctEd=null;ctRender(1)">취소</button></div>`:`<p class="cmt ctx">${ctTxt(m.x)}</p>`}
+<div class="cmb"><span class="cbsp"></span><button type="button" class="cib" title="답글 달기" aria-label="답글 달기" onclick="ctReply('${p.id}','${m.id}')">${SV(ICO.reply)}</button>${mine||isAdm?`<button type="button" class="cib" title="수정" aria-label="수정" onclick="ctEd={k:'c',id:'${m.id}'};ctRender(1)">${SV(ICO.pen)}</button>`:''}${canDel?`<button type="button" class="cib del" title="삭제" aria-label="삭제" onclick="ctCmDel('${m.id}')">${SV(ICO.trash)}</button>`:''}${!mine?`<button type="button" class="cib" title="신고" aria-label="신고" onclick="ctReport('comment','${m.id}')">${SV(CTI.flag)}</button>`:''}</div></div></div>`}
+function ctPostV(id){const p=ctP(id);if(!p||(p.b!=='anon'&&!chById(p.c))){app.innerHTML=`<div class="wrap ctw">${ctHead(p&&p.b==='sns'?'feed':'board')}<p class="ctem">지워졌거나 없는 글이에요.</p></div>`;return}
+ const sns=p.b==='sns',an=p.b==='anon',me=ctMe(),mine=ctOwnP(p),T=ctThread(id),n=ctCms(id).length,c=chById(p.c);
+ const back=sns?`<a class="ctbk" href="#char-${p.c}">${SV(ICO.back)}${esc((c||{name:''}).name)}의 프로필</a>`:`<a class="ctbk" href="#colta-board-${p.b}">${SV(ICO.back)}${esc(ctBn(p.b))}</a>`;
+ const re=ctRe&&ctRe.p===id?db.ct.cm.find(m=>m.id===ctRe.id):null;
+ app.innerHTML=`<div class="wrap ctw">${ctHead(sns?'feed':'board')}${back}
+<article class="ctv"><div class="ctph">${an?ctAnonAv(44):`<a href="#char-${p.c}">${ctAv(p.c,44)}</a>`}<div class="ctpn">${an?'<b class="ctnm">익명</b>':ctNm(p.c)+ctRole(c)}${ctWho('p'+p.id)}<span class="mu">${sns?'':esc(ctBn(p.b))+' · '}${ago(p.ts)}${p.up-p.ts>60000?' · 수정함':''}</span></div></div>
+${p.t?`<h1 class="ctvt">${esc(p.t)}</h1>`:''}${p.mu?`<div class="ctvm">${ctMenuChip(p.mu)}</div>`:''}${sns?ctImgs(p,1):''}${p.x?`<p class="ctx ctvx">${ctTxt(p.x)}</p>`:''}${sns?'':ctImgs(p,1)}
+<div class="ctac"><span class="ctcm">${SV(CTI.msg)}<span>댓글 ${n}</span></span><span class="cbsp"></span>${mine||isAdm?`<a class="cib" title="수정" aria-label="글 수정" href="#colta-edit-${p.id}">${SV(ICO.pen)}</a><button type="button" class="cib del" title="삭제" aria-label="글 삭제" onclick="ctPDel('${p.id}')">${SV(ICO.trash)}</button>`:''}${!mine?`<button type="button" class="cib" title="신고" aria-label="글 신고" onclick="ctReport('post','${p.id}')">${SV(CTI.flag)}</button>`:''}</div></article>
+<section class="cms ctcs" aria-label="댓글">${T.map(t=>`<div class="cmw">${ctCm1(p,t.m)}</div>${t.k.map(k=>`<div class="cmw" style="margin-left:28px">${ctCm1(p,k,k.par!==t.m.id?ctCmPlain(db.ct.cm.find(x=>x.id===k.par)||{}):'')}</div>`).join('')}`).join('')||'<p class="mu">아직 댓글이 없어요.</p>'}</section>
+${me?`<div class="cmf ctf" id="ctcf"><div id="fdz"></div>${re?`<p class="mu" style="margin:0 0 6px">${esc(ctCmPlain(re))}에게 답글 <button class="lk" onclick="ctRe=null;ctRender(1)">취소</button></p>`:''}<p class="mu" style="margin:0 0 6px">${an?`익명으로 달려요 (활동 캐릭터: ${esc(me.name)})`:`<b style="${chStyle(me.id)}">${esc(me.name)}</b>(으)로 달려요`}</p><textarea id="ctcm" rows="3" maxlength="1000" placeholder="${an?'익명 댓글':'댓글'}" aria-label="댓글"></textarea><div class="acts"><button class="btn" onclick="ctCmAdd('${id}')">등록</button></div></div>`:''}</div>`;
+ if(me)fdBind('ctc-'+id,'#ctcf',null,`ctRender(1)`)}
+function ctReply(pid,mid){if(!ctMe())return ctNoChar();ctRe={p:pid,id:mid};ctRender(1);const t=$('#ctcm');if(t){t.focus();t.scrollIntoView({block:'center'})}}
+function ctCmAdd(pid){const me=ctMe(),p=ctP(pid);if(!me)return ctNoChar();if(!p)return;const x=mlt($('#ctcm').value);if(!x){toast('댓글 내용을 적어 주세요');return}
+ const par=ctRe&&ctRe.p===pid?ctRe.id:null;
+ ctBusy(async()=>{if(p.b==='anon')await ok(sb.rpc('ct_anon_comment',{p_post:pid,p_char:me.id,p_parent:par,p_body:x.slice(0,1000)}));
+  else await ok(sb.from('ct_comments').insert({id:rid(),post_id:pid,character_id:me.id,author:UID,parent:par,body:x.slice(0,1000)}));
+  ctRe=null;fdDel('ctc-'+pid)},'댓글을 달았어요')}
+function ctCmSave(id){const x=mlt($('#ctee').value);if(!x){toast('내용을 적어 주세요');return}
+ ctBusy(async()=>{await ok(sb.from('ct_comments').update({body:x.slice(0,1000),updated_at:new Date().toISOString()}).eq('id',id));ctEd=null},'댓글을 고쳤어요')}
+function ctCmDel(id){if(!confirm('이 댓글을 지울까요?\n\n답글도 함께 지워지고 되돌릴 수 없어요.'))return;ctBusy(()=>ok(sb.from('ct_comments').delete().eq('id',id)),'댓글을 지웠어요')}
+function ctPDel(id){const p=ctP(id);if(!p)return;if(!confirm((ctOwnP(p)?'':'관리자 권한으로 ')+'이 글을 지울까요?\n\n댓글도 함께 지워지고 되돌릴 수 없어요.'))return;
+ const own=(p.im||[]).map(pthI).filter(x=>x&&x.indexOf(UID+'/')===0);
+ ctBusy(async()=>{await ok(sb.from('ct_posts').delete().eq('id',id));if(own.length)try{await sb.storage.from('images').remove(own)}catch(e){}},'글을 지웠어요',p.b==='sns'?'char-'+p.c:'colta-board-'+p.b)}
+function ctReport(kind,id){const why=prompt('신고하는 이유를 적어 주세요 (선택)\n관리자에게만 전달돼요.','');if(why===null)return;
+ ctTry(sb.from('ct_reports').insert({kind,row_id:id,reporter:UID,reason:(why||'').slice(0,200)}));toast('신고했어요. 관리자가 확인할 거예요')}
+
+// ----- 글쓰기 -----
+// 글에 붙일 수 있는 식단: 최근 2주와 다음 1주, 그리고 지금 붙어 있는 것
+function ctMenuOpts(cur){const t=ctToday(),a=ctPlus(t,-14),z=ctPlus(t,7),O=['조식','중식','석식'];
+ const L=db.ct.menu.filter(m=>(m.day>=a&&m.day<=z)||m.id===cur).sort((x,y)=>y.day.localeCompare(x.day)||O.indexOf(x.meal)-O.indexOf(y.meal));
+ return L.map(m=>`<option value="${m.id}"${m.id===cur?' selected':''}>${esc(ctMDW(m.day)+' '+m.meal+(m.day===t?' · 오늘':'')+' — '+(m.items[0]||'')+(m.items.length>1?' 외 '+(m.items.length-1):''))}</option>`).join('')}
+function ctWriteV(board,editId,menuId){const me=ctMe(),p=editId?ctP(editId):null;
+ if(editId&&(!p||!(ctOwnP(p)||isAdm))){location.hash='colta';return}
+ if(!me&&!p){app.innerHTML=`<div class="wrap ctw">${ctHead('feed')}</div>`;return}
+ const b=p?p.b:(board==='sns'||CTB.some(x=>x[0]===board)?board:'free'),sns=b==='sns',an=b==='anon',key='ctw-'+(p?p.id:b);
+ const mu=p?p.mu:(menuId&&ctMenuById(menuId)?menuId:'');
+ if(ctImg._k!==key){ctImg=p?p.im.slice():[];ctImg._k=key}
+ app.innerHTML=`<div class="wrap ctw">${ctHead(sns?'feed':'board')}<h1 class="cth1">${p?'글 고치기':sns?'새 게시물':'새 글 · '+esc(ctBn(b))}</h1>
+<div class="box ctwf" id="ctwf"><div id="fdz"></div>
+<p class="mu">${an?`익명으로 올라가요. 누가 썼는지는 관리자만 볼 수 있어요. (활동 캐릭터: ${esc((me||{name:''}).name)})`:p?`<b style="${chStyle(p.c)}">${esc((chById(p.c)||{name:''}).name)}</b>의 글`:`<b style="${chStyle(me.id)}">${esc(me.name)}</b>(으)로 올라가요`}</p>
+${!sns&&!p?`<label>게시판<select id="ctbd" onchange="location.hash='colta-write-'+this.value${mu?`+'-${mu}'`:''}">${CTB.map(x=>`<option value="${x[0]}"${x[0]===b?' selected':''}>${esc(x[1])}</option>`).join('')}</select></label>`:''}
+${sns?'':`<label>제목<input id="ctt" maxlength="80" value="${esc(p?p.t:'')}"></label>`}
+<label>${SV(CTI.bowl)} 식단 이야기 <span class="mu">어느 식단에 대한 글인지 붙일 수 있어요 (선택)</span><select id="ctmsel"><option value="">붙이지 않음</option>${ctMenuOpts(mu)}</select></label>
+<label>${sns?'글':'내용'}<textarea id="ctx" rows="${sns?5:10}" maxlength="5000" placeholder="${sns?'사진과 함께 남길 말':''}">${esc(p?p.x:'')}</textarea></label>
+${an?'<p class="mu">익명게시판에는 사진을 올릴 수 없어요.</p>':`<label>사진 <span class="mu">최대 4장</span><input type="file" id="ctfi" accept="image/*" multiple onchange="ctPick(this)"></label><div class="ctip" id="ctip">${ctImgPv()}</div>`}
+<div class="acts" style="margin-top:16px"><button class="btn" id="ctgo" onclick="ctSubmit('${b}','${p?p.id:''}')">${p?'저장':'올리기'}</button><a class="btn ghost" href="${p?'#colta-post-'+p.id:mu?'#colta-menu-'+ctHk((ctMenuById(mu)||{}).day||ctToday()):sns?'#colta':'#colta-board-'+b}">취소</a></div></div></div>`;
+ if(!p)fdBind(key,'#ctwf',null,'ctRender()');
+ // 식단 링크로 들어왔으면, 불러온 임시 저장보다 그 식단이 먼저다
+ if(!p&&mu&&$('#ctmsel'))$('#ctmsel').value=mu}
+const ctImgPv=()=>ctImg.map((u,i)=>`<span class="ctipi"><img src="${u}" alt="고른 사진 ${i+1}"><button type="button" class="cib" aria-label="사진 ${i+1} 빼기" onclick="ctImg.splice(${i},1);$('#ctip').innerHTML=ctImgPv()">${SV(ICO.x)}</button></span>`).join('');
+function ctPick(inp){const F=[...(inp.files||[])].filter(f=>/^image\//.test(f.type));inp.value='';
+ const room=4-ctImg.length;if(room<=0){toast('사진은 4장까지 올릴 수 있어요');return}if(F.length>room)toast('사진은 4장까지라 앞의 '+room+'장만 넣었어요');
+ F.slice(0,room).forEach(f=>shrink(f,1600,.86,u=>{if(ctImg.length<4){ctImg.push(u);const b=$('#ctip');if(b)b.innerHTML=ctImgPv()}}))}
+function ctSubmit(b,eid){const me=ctMe(),sns=b==='sns',an=b==='anon',t=sns?'':($('#ctt').value||'').trim(),x=mlt($('#ctx').value),mu=($('#ctmsel')&&$('#ctmsel').value)||null;
+ if(!sns&&!t){toast('제목을 적어 주세요');return}
+ if(!x&&!(ctImg.length&&!an)){toast(sns?'글이나 사진을 넣어 주세요':'내용을 적어 주세요');return}
+ if(!eid&&!me)return ctNoChar();
+ const btn=$('#ctgo');if(btn){btn.disabled=true;btn.textContent='올리는 중…'}
+ let id=eid||rid();const key='ctw-'+(eid||b);
+ ctBusy(async()=>{const im=[];if(!an)for(const u of ctImg)im.push(pthI(u.startsWith('data:')?await upImg(u):u));
+  if(eid)await ok(sb.from('ct_posts').update({title:t,body:x,images:im,menu_id:mu,updated_at:new Date().toISOString()}).eq('id',eid));
+  else if(an){const r=await ok(sb.rpc('ct_anon_post',{p_char:me.id,p_title:t,p_body:x,p_menu:mu}));id=nid(r.data)}
+  else await ok(sb.from('ct_posts').insert({id,board:b,character_id:me.id,author:UID,title:t,body:x,images:im,menu_id:mu}));
+  ctImg=[];fdDel(key)},eid?'글을 고쳤어요':'올렸어요',()=>'colta-post-'+id).finally(()=>{if(btn&&document.body.contains(btn)){btn.disabled=false;btn.textContent=eid?'저장':'올리기'}})}
+
+// ----- 캐릭터 둘러보기 -----
+function ctPeopleV(){const q=ctPq.trim().toLowerCase();
+ let L=db.chars.slice();if(ctRoleF)L=L.filter(c=>(c.role||'')===ctRoleF);if(q)L=L.filter(c=>(c.name+' '+(c.world||'')+' '+pn(c.owner)).toLowerCase().includes(q));
+ L.sort((a,b)=>a.name.localeCompare(b.name,'ko'));
+ app.innerHTML=`<div class="wrap ctw">${ctHead('people')}<h1 class="cth1">캐릭터</h1><p class="mu">콜라주 학원의 학생과 교사들이에요.</p>
+<div class="ctbar"><div class="ctseg" role="group" aria-label="신분">${['',...CTR].map(r=>`<button type="button" class="chip${ctRoleF===r?' on':''}" aria-pressed="${ctRoleF===r}" onclick="ctRoleF='${r}';ctRender(1)">${r||'모두'}</button>`).join('')}</div><input type="search" class="ctq" placeholder="이름·출신 세계로 찾기" aria-label="캐릭터 찾기" value="${esc(ctPq)}" oninput="ctPq=this.value;clearTimeout(ctPeopleV.t);ctPeopleV.t=setTimeout(()=>{ctRender(1);const i=document.querySelector('.ctq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)"></div>
+<div class="ctpg">${L.map(c=>`<div class="ctpc"><a href="#char-${c.id}" class="ctpca">${ctAv(c.id,64)}<b style="${chStyle(c.id)}">${esc(c.name)}</b>${ctRole(c)}</a></div>`).join('')||'<p class="ctem">찾는 캐릭터가 없어요.</p>'}</div></div>`}
+
+// ----- 편지 -----
+function ctThreads(){const out={};db.ct.let.forEach(l=>{const m=ctCan(l.t)&&l.au!==ME?l.t:ctCan(l.f)?l.f:ctCan(l.t)?l.t:null;if(!m)return;const o=m===l.f?l.t:l.f,k=m+'-'+o;
+ const t=out[k]||(out[k]={m,o,last:null,n:0});t.last=l;if(l.t===m&&!l.rd&&l.au!==ME)t.n++});
+ return Object.values(out).sort((a,b)=>b.last.ts-a.last.ts)}
+function ctLettersV(){const me=ctMe(),T=ctThreads();
+ app.innerHTML=`<div class="wrap ctw">${ctHead('letters')}<div class="ctbar"><div><h1 class="cth1">편지</h1><p class="mu">캐릭터끼리 주고받는 편지예요. 두 캐릭터를 쓰는 사람만 읽을 수 있어요.</p></div>${me?`<button class="btn" onclick="ctNewLetter(this)">${SV(CTI.mail)} 새 편지</button>`:''}</div>
+<div class="ctl">${T.map(t=>`<a class="ctr ctlt${t.n?' nw':''}" href="#colta-letter-${t.m}-${t.o}"><span class="ctlp">${ctAv(t.o,42)}</span><div class="ctrb"><b><span style="${chStyle(t.o)}">${esc((chById(t.o)||{name:'(지워진 캐릭터)'}).name)}</span> <span class="mu" style="font-weight:400">↔ ${esc((chById(t.m)||{name:''}).name)}</span></b><p>${t.last.f===t.m?'보낸 편지: ':''}${ctTxt(t.last.x.slice(0,70))}</p><span class="ctrm"><span>${ago(t.last.ts)}</span>${t.n?`<span class="ctnew">안 읽은 편지 ${t.n}</span>`:''}</span></div></a>`).join('')||'<p class="ctem">아직 주고받은 편지가 없어요.</p>'}</div></div>`}
+function ctNewLetter(an){const me=ctMe();if(!me)return ctNoChar();
+ pop('ctnl',esc(me.name)+'(이)가 편지를 보낼 캐릭터',`<input type="search" id="ctnq" placeholder="이름으로 찾기" aria-label="받는 캐릭터 찾기" oninput="ctNlList()"><div class="ctfl" id="ctnll"></div>`,an);ctNlList();setTimeout(()=>{const i=$('#ctnq');if(i)i.focus()},30)}
+function ctNlList(){const me=ctMe(),q=(($('#ctnq')||{}).value||'').trim().toLowerCase(),b=$('#ctnll');if(!b||!me)return;
+ const L=db.chars.filter(c=>!ctCan(c.id)&&(!q||c.name.toLowerCase().includes(q)));
+ b.innerHTML=L.map(c=>`<a href="#colta-letter-${me.id}-${c.id}" onclick="pClose()">${ctAv(c.id,30)}<b style="${chStyle(c.id)}">${esc(c.name)}</b><span class="mu">${esc(pn(c.owner))}</span></a>`).join('')||'<p class="mu">보낼 수 있는 캐릭터가 없어요.</p>'}
+function ctSplit(el){let i=0;const T=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);while(w.nextNode())T.push(w.currentNode);
+ const n=T.reduce((a,t)=>a+[...t.nodeValue].length,0);
+ T.forEach(t=>{const f=document.createDocumentFragment();[...t.nodeValue].forEach(ch=>{const x=document.createElement('i');x.className='fc';x.textContent=ch;x.style.setProperty('--p',n>1?((i++)/(n-1)).toFixed(3):'0');f.appendChild(x)});t.replaceWith(f)})}
+function ctLetterV(m,o){if(!ctCan(m)&&ctCan(o))[m,o]=[o,m];if(!ctCan(m)||!chById(o)){location.hash='colta-letters';return}
+ const L=db.ct.let.filter(l=>(l.f===m&&l.t===o)||(l.f===o&&l.t===m)),mc=chById(m),oc=chById(o),fresh=L.filter(l=>l.t===m&&!l.rd&&l.au!==ME).map(l=>l.id);
+ app.innerHTML=`<div class="wrap ctw">${ctHead('letters')}<a class="ctbk" href="#colta-letters">${SV(ICO.back)}편지함</a>
+<div class="ctlh">${ctAv(m,40)}<span class="mu">↔</span><a href="#char-${o}">${ctAv(o,40)}</a><div><b style="${chStyle(m)}">${esc(mc.name)}</b> <span class="mu">와(과)</span> <b style="${chStyle(o)}">${esc(oc.name)}</b><span class="mu" style="display:block">주고받은 편지 ${L.length}통</span></div></div>
+<div class="ctlts">${L.map(l=>`<article class="ltr${l.f===m?' out':''}${fresh.includes(l.id)?' new':''}"><div class="lth"><span>${l.f===m?'보낸 편지':'받은 편지'}</span><span class="mu">${new Date(l.ts).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}</span></div><p class="ltt">${l.t===m?esc(mc.name)+'에게':esc(oc.name)+'에게'}</p><p class="ltb" data-id="${l.id}">${ctTxt(l.x)}</p><p class="ltf">— ${esc((chById(l.f)||{name:''}).name)}</p>${l.au===ME||isAdm?`<div class="cmb"><span class="cbsp"></span><button type="button" class="cib del" aria-label="이 편지 지우기" title="지우기" onclick="ctLetDel('${l.id}')">${SV(ICO.trash)}</button></div>`:''}</article>`).join('')||`<p class="ctem">${esc(oc.name)}에게 첫 편지를 써 보세요.</p>`}</div>
+<div class="box ctlc" id="ctlcf"><div id="fdz"></div><label><b style="${chStyle(m)}">${esc(mc.name)}</b>(이)가 <b style="${chStyle(o)}">${esc(oc.name)}</b>에게<textarea id="ctlx" rows="6" maxlength="3000" placeholder="보고 싶은 ${esc(oc.name)}에게."></textarea></label><div class="acts"><button class="btn" onclick="ctLetSend('${m}','${o}')">${SV(CTI.mail)} 보내기</button></div></div></div>`;
+ if(!(db.prefs.fxOff))document.querySelectorAll('.ltr.new .ltb').forEach(ctSplit);
+ fdBind('ctl-'+m+'-'+o,'#ctlcf',null,'ctRender(1)');
+ const nw=document.querySelector('.ltr.new');if(nw)setTimeout(()=>nw.scrollIntoView({block:'center',behavior:'smooth'}),60);
+ if(fresh.length){const at=new Date().toISOString();L.forEach(l=>{if(fresh.includes(l.id))l.rd=Date.now()});bellUI();
+  sb.from('ct_letters').update({read_at:at}).in('id',fresh).then(r=>{if(r.error)console.error(r.error)})}}
+function ctLetSend(m,o){const x=mlt($('#ctlx').value);if(!x){toast('편지 내용을 적어 주세요');return}if(!ctCan(m))return;
+ ctBusy(async()=>{await ok(sb.from('ct_letters').insert({id:rid(),from_char:m,to_char:o,author:UID,body:x.slice(0,3000)}));fdDel('ctl-'+m+'-'+o)},'편지를 보냈어요')}
+function ctLetDel(id){if(!confirm('이 편지를 지울까요?\n\n받은 쪽에서도 사라지고 되돌릴 수 없어요.'))return;ctBusy(()=>ok(sb.from('ct_letters').delete().eq('id',id)),'편지를 지웠어요')}
+
+// ----- 강의 · 시간표 · 강의평 -----
+const CTPN=9,CTPT=['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'];
+const CTPAL=['#e0864b','#3a8fd6','#4caf7a','#b36ad6','#d6a23a','#d65a7a','#2fa7a7','#7a86d6'];
+// slots 를 믿을 수 있는 모양으로만 남긴다 (월~금, 1~9교시)
+function ctSlotsOk(v){return (Array.isArray(v)?v:[]).map(x=>({d:x&&x.d|0,s:x&&x.s|0,e:x&&x.e|0})).filter(x=>x.d>=0&&x.d<=4&&x.s>=1&&x.e<=CTPN&&x.s<=x.e).slice(0,10)}
+const ctL=id=>db.ct.lec.find(l=>l.id===id);
+const ctSlotTxt=s=>CTW[s.d]+' '+(s.s===s.e?s.s+'교시':s.s+'–'+s.e+'교시');
+const ctTimes=L=>(L.slots||[]).slice().sort((a,b)=>a.d-b.d||a.s-b.s).map(ctSlotTxt).join(', ')||'시간 미정';
+const ctOver=(a,b)=>(a.slots||[]).some(x=>(b.slots||[]).some(y=>x.d===y.d&&x.s<=y.e&&y.s<=x.e));
+const ctLcol=L=>{const t=chById(L.t);if(t&&t.color)return t.color;let h=0;for(const ch of L.id)h=(h*31+ch.charCodeAt(0))>>>0;return CTPAL[h%CTPAL.length]};
+const ctEnrolled=(lid,cid)=>db.ct.enr.some(e=>e.l===lid&&e.c===cid);
+const ctEnrOf=cid=>db.ct.enr.filter(e=>e.c===cid).map(e=>ctL(e.l)).filter(Boolean);
+const ctRevOf=lid=>db.ct.rev.filter(r=>r.l===lid&&chById(r.c));
+const ctAvg=R=>R.length?R.reduce((a,r)=>a+r.stars,0)/R.length:0;
+const ctStars=(n,cls)=>`<span class="ctsv${cls?' '+cls:''}" aria-label="별 ${n}개">${[1,2,3,4,5].map(i=>`<i class="${i<=Math.round(n)?'on':''}">${SV(CTI.star)}</i>`).join('')}</span>`;
+const ctLecCan=L=>!!L&&(isAdm||L.au===ME||ctCan(L.t));
+const ctTeachers=()=>isAdm?db.chars.filter(c=>c.role==='교사'):ctMine().filter(c=>c.role==='교사');
+// 시간표: 월~금 × 1~9교시
+function ctGrid(lecs,empty){const B=[];
+ lecs.forEach(L=>(L.slots||[]).forEach(s=>B.push(`<a class="ctgb${s.s===s.e?' one':''}" href="#colta-lecture-${L.id}" style="grid-column:${s.d+2};grid-row:${s.s+1}/${s.e+2};--c:${esc(ctLcol(L))}" title="${esc(L.title+' · '+ctSlotTxt(s)+(L.room?' · '+L.room:''))}"><b>${esc(L.title)}</b>${L.room?`<span>${esc(L.room)}</span>`:''}</a>`)));
+ let g='<span class="ctgh"></span>'+CTW.slice(0,5).map(d=>`<span class="ctgh">${d}</span>`).join('');
+ for(let p=1;p<=CTPN;p++){g+=`<span class="ctgp" style="grid-row:${p+1}"><b>${p}</b><small>${CTPT[p-1]}</small></span>`;for(let d=0;d<5;d++)g+=`<span class="ctgc" style="grid-column:${d+2};grid-row:${p+1}"></span>`}
+ return `<div class="ctgw"><div class="ctgt">${g}${B.join('')}</div>${!lecs.length&&empty?`<p class="ctgx mu">${empty}</p>`:''}</div>`}
+function ctLecRow(L){const T=chById(L.t),R=ctRevOf(L.id),me=ctMe(),on=me&&ctEnrolled(L.id,me.id),teach=me&&L.t===me.id;
+ return `<div class="ctr ctlr"><span class="ctlc" style="--c:${esc(ctLcol(L))}" aria-hidden="true"></span><a class="ctrb" href="#colta-lecture-${L.id}"><b>${esc(L.title)}</b><p>${T?`<span style="${chStyle(T.id)}">${esc(T.name)}</span>`:'담당 교사 없음'}${L.room?' · '+esc(L.room):''}</p><span class="ctrm"><span class="ctk">${SV(CTI.clock)}${esc(ctTimes(L))}</span>${R.length?`<span class="ctk ctstar">${SV(CTI.star)}${ctAvg(R).toFixed(1)}<span class="mu">(${R.length})</span></span>`:''}</span></a>${me?(teach?'<span class="ctbg">가르치는 강의</span>':`<button type="button" class="btn sm${on?' ghost':''}" aria-pressed="${!!on}" onclick="ctEnr('${L.id}')">${on?'담음':'담기'}</button>`):''}</div>`}
+function ctLecV(){const me=ctMe(),q=ctLq.trim().toLowerCase(),mine=me?ctEnrOf(me.id):[],canOpen=ctTeachers().length>0;
+ const first=L=>{const s=(L.slots||[]).slice().sort((a,b)=>a.d-b.d||a.s-b.s)[0];return s?s.d*100+s.s:999};
+ let L=db.ct.lec.slice();if(q)L=L.filter(l=>(l.title+' '+l.room+' '+((chById(l.t)||{}).name||'')).toLowerCase().includes(q));
+ L.sort((a,b)=>first(a)-first(b)||a.title.localeCompare(b.title,'ko'));
+ const tt=me?db.ct.lec.filter(l=>l.t===me.id):[];
+ app.innerHTML=`<div class="wrap ctw">${ctHead('lec')}
+${me?`<section class="cttt"><div class="ctbar"><div><h1 class="cth1"><span style="${chStyle(me.id)}">${esc(me.name)}</span>의 시간표</h1><p class="mu">${mine.length?`담은 강의 ${mine.length}개`:'아래 강의 목록에서 ‘담기’를 누르면 시간표에 들어가요.'}${tt.length?` · 가르치는 강의 ${tt.length}개`:''}</p></div></div>${ctGrid(mine,'')}</section>`:''}
+<div class="ctbar" style="margin-top:28px"><div><h2 class="cth1">강의 목록</h2><p class="mu">교사 캐릭터가 여는 콜라주 학원의 강의예요.</p></div>${canOpen?`<a class="btn" href="#colta-lecnew">${SV(CTI.cap)} 강의 열기</a>`:''}</div>
+<input type="search" class="ctq ctlq" placeholder="강의 이름·강의실·교사로 찾기" aria-label="강의 찾기" value="${esc(ctLq)}" oninput="ctLq=this.value;clearTimeout(ctLecV.t);ctLecV.t=setTimeout(()=>{ctRender(1);const i=document.querySelector('.ctlq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)">
+<div class="ctl">${L.map(ctLecRow).join('')||`<p class="ctem">${q?'찾는 강의가 없어요.':'아직 열린 강의가 없어요.'}${!q&&!canOpen?' 강의는 신분이 ‘교사’인 캐릭터가 열 수 있어요.':''}</p>`}</div></div>`}
+function ctEnr(lid){const me=ctMe();if(!me)return ctNoChar();const L=ctL(lid);if(!L)return;
+ if(L.t===me.id){toast('자기가 가르치는 강의는 담을 수 없어요');return}
+ if(ctEnrolled(lid,me.id)){db.ct.enr=db.ct.enr.filter(e=>!(e.l===lid&&e.c===me.id));ctRender(1);toast('시간표에서 뺐어요');ctTry(sb.from('ct_enroll').delete().match({lecture_id:lid,character_id:me.id}));return}
+ const clash=ctEnrOf(me.id).find(x=>ctOver(x,L));
+ if(clash){toast(`‘${clash.title}’ 강의와 시간이 겹쳐요`);return}
+ db.ct.enr.push({l:lid,c:me.id,au:ME,ts:Date.now()});ctRender(1);toast('시간표에 담았어요');
+ ctTry(sb.from('ct_enroll').insert({lecture_id:lid,character_id:me.id,author:UID}))}
+function ctLecOneV(id){const L=ctL(id);if(!L){app.innerHTML=`<div class="wrap ctw">${ctHead('lec')}<a class="ctbk" href="#colta-lectures">${SV(ICO.back)}강의 목록</a><p class="ctem">지워졌거나 없는 강의예요.</p></div>`;return}
+ const me=ctMe(),T=chById(L.t),R=ctRevOf(id),avg=ctAvg(R),stu=db.ct.enr.filter(e=>e.l===id).map(e=>e.c).filter(chById),can=ctLecCan(L),on=me&&ctEnrolled(id,me.id),teach=me&&L.t===me.id,myR=me&&R.find(r=>r.c===me.id);
+ const one=r=>{const mine=r.au===ME,ed=ctEd&&ctEd.k==='r'&&ctEd.id===r.id;
+  return `<div class="cm ctrv${mine?' me':''}"><a href="#char-${r.c}">${ctAv(r.c,34)}</a><div style="flex:1;min-width:0"><div class="cmh">${ctNm(r.c)}${ed?'':ctStars(r.stars,'ctss')}<span class="mu"> ${ago(r.ts)}${r.up-r.ts>60000?' · 수정함':''}</span></div>
+${ed?ctRevForm(r.stars,r.x,`ctRevSave('${r.id}')`,'ctEd=null;ctStar=0;ctRender(1)'):`<p class="cmt ctx">${ctTxt(r.x)}</p>`}
+${ed?'':`<div class="cmb"><span class="cbsp"></span>${mine||isAdm?`<button type="button" class="cib" title="수정" aria-label="강의평 수정" onclick="ctEd={k:'r',id:'${r.id}'};ctStar=${r.stars};ctRender(1)">${SV(ICO.pen)}</button><button type="button" class="cib del" title="삭제" aria-label="강의평 삭제" onclick="ctRevDel('${r.id}')">${SV(ICO.trash)}</button>`:''}${!mine?`<button type="button" class="cib" title="신고" aria-label="강의평 신고" onclick="ctReport('review','${r.id}')">${SV(CTI.flag)}</button>`:''}</div>`}</div></div>`};
+ app.innerHTML=`<div class="wrap ctw">${ctHead('lec')}<a class="ctbk" href="#colta-lectures">${SV(ICO.back)}강의 목록</a>
+<article class="ctv ctlv" style="--c:${esc(ctLcol(L))}"><div class="ctlvh"><h1 class="ctvt">${esc(L.title)}</h1>
+<p class="ctlvm">${T?`<a href="#char-${T.id}" class="ctlvt">${ctAv(T.id,26)}${ctNm(T.id)}</a><span class="mu">담당 교사</span>`:'<span class="mu">담당 교사 없음 · 학원 공통</span>'}</p>
+<p class="ctlvm">${SV(CTI.clock)}<span>${esc(ctTimes(L))}</span></p>${L.room?`<p class="ctlvm">${SV(CTI.room)}<span>${esc(L.room)}</span></p>`:''}</div>
+${L.info?`<p class="ctx ctvx">${ctTxt(L.info)}</p>`:''}
+<div class="ctac">${me?(teach?'<span class="ctbg">내가 가르치는 강의</span>':`<button type="button" class="btn sm${on?' ghost':''}" aria-pressed="${!!on}" onclick="ctEnr('${id}')">${on?'시간표에서 빼기':'시간표에 담기'}</button>`):''}<span class="cbsp"></span>${can?`<a class="cib" title="수정" aria-label="강의 수정" href="#colta-lecedit-${id}">${SV(ICO.pen)}</a><button type="button" class="cib del" title="삭제" aria-label="강의 삭제" onclick="ctLecDel('${id}')">${SV(ICO.trash)}</button>`:`<button type="button" class="cib" title="신고" aria-label="강의 신고" onclick="ctReport('lecture','${id}')">${SV(CTI.flag)}</button>`}</div></article>
+<h2 class="h2 cth2">수강생</h2><div class="ctstu">${stu.map(c=>`<a href="#char-${c}" title="${esc(chById(c).name)}">${ctAv(c,36)}<span style="${chStyle(c)}">${esc(chById(c).name)}</span></a>`).join('')||'<p class="mu">아직 시간표에 담은 캐릭터가 없어요.</p>'}</div>
+<h2 class="h2 cth2">강의평</h2>
+${R.length?`<div class="ctrs"><b class="ctrsn">${avg.toFixed(1)}</b>${ctStars(avg)}<span class="mu">강의평 ${R.length}개</span></div>`:''}
+${me&&on&&!myR?`<div class="cmf ctf" id="ctrf"><p class="mu" style="margin:0 0 6px"><b style="${chStyle(me.id)}">${esc(me.name)}</b>(으)로 남겨요</p>${ctRevForm(0,'',`ctRevAdd('${id}')`,'')}</div>`:''}
+${me&&!on&&!teach&&!myR?'<p class="mu ctrvh">시간표에 담은 캐릭터만 강의평을 남길 수 있어요.</p>':''}
+<section class="cms ctcs" aria-label="강의평">${R.map(one).join('')||'<p class="mu">아직 강의평이 없어요.</p>'}</section></div>`}
+function ctRevForm(n,x,go,cancel){ctStar=ctStar||n||0;
+ return `<div class="ctsp" role="radiogroup" aria-label="별점">${[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${i===ctStar}" aria-label="별 ${i}개" class="${i<=ctStar?'on':''}" onclick="ctStarSet(${i},this)">${SV(CTI.star)}</button>`).join('')}<span class="mu" id="ctspn">${ctStar?ctStar+'점':'별점을 골라 주세요'}</span></div>
+<textarea id="ctrx" rows="3" maxlength="1000" placeholder="이 강의 어땠나요?" aria-label="강의평">${esc(x||'')}</textarea><div class="acts"><button class="btn" onclick="${go}">${cancel?'저장':'남기기'}</button>${cancel?`<button class="btn ghost" onclick="${cancel}">취소</button>`:''}</div>`}
+// 별을 고를 때 글상자에 쓰던 내용이 날아가지 않게, 화면을 다시 그리지 않고 별만 바꾼다
+function ctStarSet(n,el){ctStar=n;const g=el.closest('.ctsp');if(!g)return;
+ g.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i<n);b.setAttribute('aria-checked',String(i+1===n))});
+ const t=g.querySelector('#ctspn');if(t)t.textContent=n+'점'}
+function ctRevAdd(lid){const me=ctMe();if(!me)return ctNoChar();const x=mlt(($('#ctrx')||{}).value||'');
+ if(!ctStar){toast('별점을 골라 주세요');return}if(!x){toast('강의평 내용을 적어 주세요');return}
+ if(!ctEnrolled(lid,me.id)){toast('시간표에 담은 강의만 강의평을 남길 수 있어요');return}
+ const n=ctStar;ctBusy(async()=>{await ok(sb.from('ct_reviews').insert({id:rid(),lecture_id:lid,character_id:me.id,author:UID,stars:n,body:x.slice(0,1000)}));ctStar=0},'강의평을 남겼어요')}
+function ctRevSave(id){const x=mlt(($('#ctrx')||{}).value||'');if(!ctStar){toast('별점을 골라 주세요');return}if(!x){toast('내용을 적어 주세요');return}
+ const n=ctStar;ctBusy(async()=>{await ok(sb.from('ct_reviews').update({stars:n,body:x.slice(0,1000),updated_at:new Date().toISOString()}).eq('id',id));ctEd=null;ctStar=0},'강의평을 고쳤어요')}
+function ctRevDel(id){if(!confirm('이 강의평을 지울까요?\n\n되돌릴 수 없어요.'))return;ctBusy(()=>ok(sb.from('ct_reviews').delete().eq('id',id)),'강의평을 지웠어요')}
+// 강의 열기·고치기
+const ctSlotRow=(s,i)=>`<div class="ctslr" data-i="${i}"><select aria-label="요일" data-k="d">${CTW.slice(0,5).map((w,k)=>`<option value="${k}"${k===s.d?' selected':''}>${w}요일</option>`).join('')}</select><select aria-label="시작 교시" data-k="s">${CTPT.map((t,k)=>`<option value="${k+1}"${k+1===s.s?' selected':''}>${k+1}교시 (${t})</option>`).join('')}</select><span class="mu">부터</span><select aria-label="끝 교시" data-k="e">${CTPT.map((t,k)=>`<option value="${k+1}"${k+1===s.e?' selected':''}>${k+1}교시</option>`).join('')}</select><span class="mu">까지</span>${i>0?`<button type="button" class="cib del" aria-label="이 시간 빼기" title="빼기" onclick="ctSlotDel(${i})">${SV(ICO.x)}</button>`:''}</div>`;
+function ctSlotRead(){const w=$('#ctsl');if(!w)return ctSlots||[];return [...w.querySelectorAll('.ctslr')].map(r=>{const v=k=>+r.querySelector(`[data-k="${k}"]`).value;let s=v('s'),e=v('e');if(e<s)[s,e]=[e,s];return {d:v('d'),s,e}})}
+function ctSlotPaint(){const w=$('#ctsl');if(w)w.innerHTML=ctSlots.map(ctSlotRow).join('')}
+function ctSlotAdd(){ctSlots=ctSlotRead();if(ctSlots.length>=6){toast('시간은 6개까지 넣을 수 있어요');return}const l=ctSlots[ctSlots.length-1]||{d:0,s:1,e:1};ctSlots.push({d:Math.min(4,l.d+1),s:l.s,e:l.e});ctSlotPaint()}
+function ctSlotDel(i){ctSlots=ctSlotRead();ctSlots.splice(i,1);ctSlotPaint()}
+function ctLecFormV(eid){const L=eid?ctL(eid):null;if(eid&&(!L||!ctLecCan(L))){location.hash='colta-lectures';return}
+ let tch=ctTeachers();if(L&&L.t&&!tch.some(c=>c.id===L.t)&&chById(L.t))tch=[chById(L.t)].concat(tch);
+ if(!isAdm&&!tch.length){app.innerHTML=`<div class="wrap ctw">${ctHead('lec')}<a class="ctbk" href="#colta-lectures">${SV(ICO.back)}강의 목록</a><p class="ctem">강의는 신분이 ‘교사’인 캐릭터만 열 수 있어요.<br>캐릭터 화면에서 신분을 ‘교사’로 정해 주세요.</p><div class="acts" style="justify-content:center"><a class="btn" href="#chars">캐릭터 고치러 가기</a></div></div>`;return}
+ const me=ctMe(),def=L?L.t:(me&&tch.some(c=>c.id===me.id)?me.id:(isAdm?'':(tch[0]||{}).id||''));
+ if(!ctSlots||ctSlots._k!==(eid||'new')){ctSlots=L&&L.slots.length?L.slots.map(s=>({...s})):[{d:0,s:1,e:2}];ctSlots._k=eid||'new'}
+ app.innerHTML=`<div class="wrap ctw">${ctHead('lec')}<a class="ctbk" href="${L?'#colta-lecture-'+L.id:'#colta-lectures'}">${SV(ICO.back)}${L?esc(L.title):'강의 목록'}</a><h1 class="cth1">${L?'강의 고치기':'강의 열기'}</h1>
+<div class="box ctlf" id="ctlf">
+<label>담당 교사 <span class="mu">${isAdm?'관리자는 아무 교사 캐릭터나 정하거나 비워 둘 수 있어요':'신분이 ‘교사’인 내 캐릭터'}</span><select id="ctlt">${isAdm?`<option value=""${def?'':' selected'}>담당 교사 없음 (학원 공통)</option>`:''}${tch.map(c=>`<option value="${c.id}"${c.id===def?' selected':''}>${esc(c.name)}${c.owner!==ME?' · '+esc(pn(c.owner)):''}</option>`).join('')}</select></label>
+<label>강의 이름<input id="ctln" maxlength="40" value="${esc(L?L.title:'')}" placeholder="예: 기초 마법학"></label>
+<label>강의실 <span class="mu">(선택)</span><input id="ctlr" maxlength="30" value="${esc(L?L.room:'')}" placeholder="예: 본관 101호"></label>
+<fieldset class="ctfs"><legend>시간 <span class="mu">월~금, 1~9교시</span></legend><div id="ctsl">${ctSlots.map(ctSlotRow).join('')}</div><button type="button" class="btn ghost sm" onclick="ctSlotAdd()">시간 더하기</button></fieldset>
+<label>강의 소개 <span class="mu">(선택) 1000자</span><textarea id="ctli" rows="5" maxlength="1000" placeholder="어떤 걸 배우는 강의인가요?">${esc(L?L.info:'')}</textarea></label>
+<div class="acts"><button class="btn" id="ctlgo" onclick="ctLecSave('${eid||''}')">${L?'저장':'강의 열기'}</button><a class="btn ghost" href="${L?'#colta-lecture-'+L.id:'#colta-lectures'}">취소</a></div></div></div>`}
+function ctLecSave(eid){const t=($('#ctlt')||{}).value||'',title=($('#ctln').value||'').trim(),room=($('#ctlr').value||'').trim(),info=mlt($('#ctli').value),S=ctSlotRead();
+ if(!title){toast('강의 이름을 적어 주세요');return}
+ if(!isAdm&&!t){toast('담당 교사를 골라 주세요');return}
+ if(!S.length){toast('강의 시간을 하나 이상 넣어 주세요');return}
+ for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++)if(S[i].d===S[j].d&&S[i].s<=S[j].e&&S[j].s<=S[i].e){toast(CTW[S[i].d]+'요일 시간이 서로 겹쳐요');return}
+ const id=eid||rid(),row={teacher:t||null,title:title.slice(0,40),room:room.slice(0,30),info:info.slice(0,1000),slots:S,updated_at:new Date().toISOString()};
+ ctBusy(async()=>{if(eid)await ok(sb.from('ct_lectures').update(row).eq('id',eid));else await ok(sb.from('ct_lectures').insert(Object.assign({id,author:UID},row)));ctSlots=null},eid?'강의를 고쳤어요':'강의를 열었어요',()=>'colta-lecture-'+id)}
+function ctLecDel(id){const L=ctL(id);if(!L)return;if(!confirm('강의 ‘'+L.title+'’을(를) 지울까요?\n\n수강생들의 시간표와 강의평도 함께 사라지고 되돌릴 수 없어요.'))return;
+ ctBusy(()=>ok(sb.from('ct_lectures').delete().eq('id',id)),'강의를 지웠어요','colta-lectures')}
+
+// ----- 학식 식단표 (관리자만 올림, 댓글 없음 — 이야기는 게시글에서) -----
+const CTMEALS=['조식','중식','석식'];
+const ctMenuById=id=>id?db.ct.menu.find(m=>m.id===id):null;
+const ctMenuAt=(d,k)=>db.ct.menu.find(m=>m.day===d&&m.meal===k);
+const ctMenuPosts=id=>db.ct.posts.filter(p=>p.mu===id&&(p.b==='anon'||chById(p.c)));
+function ctMenuChip(id){if(!id)return '';const m=ctMenuById(id);
+ if(!m)return `<a class="ctmc" href="#colta-menu">${SV(CTI.bowl)}<b>식단 이야기</b></a>`;
+ return `<a class="ctmc" href="#colta-menu-${ctHk(m.day)}">${SV(CTI.bowl)}<b>${esc(ctMDW(m.day))} ${esc(m.meal)}</b><span>${esc(m.items.join(' · '))}</span></a>`}
+const ctMwOk=mon=>!!(db.ct.mw&&db.ct.mw.has(mon));
+async function ctMenuWeek(mon){if(ctMwOk(mon))return;const r=await sb.from('ct_menus').select('*').gte('day',mon).lte('day',ctPlus(mon,6));if(r.error)throw r.error;
+ const L=(r.data||[]).map(ctMenuRow);db.ct.menu=db.ct.menu.filter(m=>!L.some(x=>x.id===m.id)).concat(L);db.ct.mw.add(mon)}
+function ctMenuV(k){const t0=ctToday(),sel=ctHd(k)||t0,mon=ctMon(sel);
+ if(!ctMwOk(mon)){app.innerHTML=`<div class="wrap ctw">${ctHead('menu')}<p class="ctem">식단을 불러오는 중…</p></div>`;const h=location.hash;
+  ctMenuWeek(mon).then(()=>{if(location.hash===h)ctRender(1)},e=>{console.error(e);if(location.hash===h)app.querySelector('.ctem').textContent='식단을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'});return}
+ const days=[0,1,2,3,4,5,6].map(i=>ctPlus(mon,i)),me=ctMe(),wk=days[0].slice(5).replace('-','/')+' – '+days[6].slice(5).replace('-','/');
+ const P=db.ct.menu.filter(m=>m.day===sel).flatMap(m=>ctMenuPosts(m.id).map(p=>({p,m}))).sort((a,b)=>b.p.ts-a.p.ts);
+ const card=meal=>{const m=ctMenuAt(sel,meal),n=m?ctMenuPosts(m.id).length:0;
+  return `<article class="ctmeal${m?'':' empty'}"><div class="ctmh"><b>${meal}</b>${m&&m.note?`<span class="ctmn">${esc(m.note)}</span>`:''}<span class="cbsp"></span>${isAdm?`<button type="button" class="cib" title="${m?'식단 고치기':'식단 올리기'}" aria-label="${meal} ${m?'식단 고치기':'식단 올리기'}" onclick="ctMenuEd('${sel}','${meal}',this)">${SV(m?ICO.pen:ICO.plus)}</button>`:''}</div>
+${m?`${m.img?`<img class="zoomable ctmi" src="${m.img}" alt="${esc(ctMD(sel)+' '+meal)} 사진" loading="lazy">`:''}<ul>${m.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="ctmf">${n?`<span class="mu">이야기 ${n}</span>`:'<span></span>'}${me?`<a class="btn ghost sm" href="#colta-write-free-${m.id}">${SV(CTI.pen2)} 이 식단 이야기하기</a>`:''}</div>`:`<p class="mu">아직 올라오지 않았어요.</p>`}</article>`};
+ app.innerHTML=`<div class="wrap ctw">${ctHead('menu')}<div class="ctbar"><div><h1 class="cth1">학식</h1><p class="mu">콜라주 학원 식당의 식단표예요. 식단 이야기는 게시판에서 나눠요.</p></div></div>
+<div class="ctwk"><a class="cib" href="#colta-menu-${ctHk(ctPlus(mon,-7))}" aria-label="지난주" title="지난주">${SV(CTI.cl)}</a><b>${wk}</b><a class="cib" href="#colta-menu-${ctHk(ctPlus(mon,7))}" aria-label="다음 주" title="다음 주">${SV(CTI.cr)}</a>${mon!==ctMon(t0)||sel!==t0?`<a class="btn ghost sm" href="#colta-menu">오늘</a>`:''}</div>
+<div class="ctdy" role="tablist" aria-label="날짜">${days.map((d,i)=>`<a role="tab" aria-selected="${d===sel}" class="${d===sel?'on':''}${d===t0?' td':''}${CTMEALS.some(k=>ctMenuAt(d,k))?' has':''}" href="#colta-menu-${ctHk(d)}"><span>${CTW[i]}</span><b>${ctDay(d).getDate()}</b></a>`).join('')}</div>
+<h2 class="cth2s">${esc(ctMDW(sel))}${sel===t0?' · 오늘':''}</h2>
+<div class="ctmeals">${CTMEALS.map(card).join('')}</div>
+<h2 class="h2 cth2">이 날의 식단 이야기</h2><div class="ctl">${P.map(x=>ctRow(x.p)).join('')||`<p class="ctem">${db.ct.menu.some(m=>m.day===sel)?'아직 이 날 식단을 이야기한 글이 없어요.':'이 날은 식단이 아직 없어요.'}</p>`}</div></div>`}
+function ctMenuEd(day,meal,an){if(!isAdm)return;const m=ctMenuAt(day,meal);ctMImg={u:m?m.img:'',ch:false};
+ const o=pop('ctme',esc(ctMDW(day)+' '+meal)+(m?' 고치기':' 올리기'),`<label>메뉴 <span class="mu">한 줄에 하나씩 · 20개까지</span><textarea id="ctmi" rows="6" maxlength="600" placeholder="김치볶음밥&#10;미역국&#10;단무지">${esc(m?m.items.join('\n'):'')}</textarea></label>
+<label>한마디 <span class="mu">(선택) 예: 특식, 수요 별식</span><input id="ctmn" maxlength="100" value="${esc(m?m.note:'')}"></label>
+<label>사진 <span class="mu">(선택)</span><input type="file" id="ctmf" accept="image/*" onchange="ctMPick(this)"></label><div id="ctmp">${ctMImgPv()}</div>
+<div class="acts"><button class="btn" id="ctmgo" onclick="ctMenuSave('${day}','${meal}')">저장</button>${m?`<button class="btn ghost" onclick="ctMenuDel('${m.id}')">이 식단 지우기</button>`:''}</div>`,an,'ctmep');
+ setTimeout(()=>{const t=o&&o.querySelector('#ctmi');if(t)t.focus()},30)}
+const ctMImgPv=()=>ctMImg&&ctMImg.u?`<span class="ctipi"><img src="${ctMImg.u}" alt="고른 사진"><button type="button" class="cib" aria-label="사진 빼기" onclick="ctMImg={u:'',ch:true};$('#ctmp').innerHTML=''">${SV(ICO.x)}</button></span>`:'';
+function ctMPick(inp){const f=(inp.files||[])[0];inp.value='';if(!f||!/^image\//.test(f.type))return;shrink(f,1400,.85,u=>{ctMImg={u,ch:true};const b=$('#ctmp');if(b)b.innerHTML=ctMImgPv()})}
+function ctMenuSave(day,meal){if(!isAdm)return;const items=String(($('#ctmi')||{}).value||'').split('\n').map(x=>x.trim().slice(0,40)).filter(Boolean).slice(0,20),note=(($('#ctmn')||{}).value||'').trim().slice(0,100);
+ if(!items.length){toast('메뉴를 한 가지 이상 적어 주세요');return}
+ const m=ctMenuAt(day,meal),old=m&&m.img?pthI(m.img):'',img=ctMImg||{u:m?m.img:'',ch:false},b=$('#ctmgo');if(b){b.disabled=true;b.textContent='저장 중…'}
+ ctBusy(async()=>{let image=m?(m.img?pthI(m.img):null):null;
+  if(img.ch){image=img.u?pthI(img.u.startsWith('data:')?await upImg(img.u):img.u):null;if(old&&old!==image&&old.indexOf(UID+'/')===0)try{await sb.storage.from('images').remove([old])}catch(e){}}
+  const row={items,note,image,updated_at:new Date().toISOString()};
+  if(m)await ok(sb.from('ct_menus').update(row).eq('id',m.id));
+  else await ok(sb.from('ct_menus').insert(Object.assign({id:rid(),day,meal,author:UID},row)));
+  db.ct.mw.delete(ctMon(day));pClose();ctMImg=null},m?'식단을 고쳤어요':'식단을 올렸어요')}
+function ctMenuDel(id){const m=ctMenuById(id);if(!m)return;const n=ctMenuPosts(id).length;
+ if(!confirm(ctMDW(m.day)+' '+m.meal+' 식단을 지울까요?'+(n?`\n\n이 식단을 이야기한 글 ${n}개는 그대로 남고, 식단 연결만 풀려요.`:'')))return;
+ const old=m.img?pthI(m.img):'';pClose();
+ ctBusy(async()=>{await ok(sb.from('ct_menus').delete().eq('id',id));if(old&&old.indexOf(UID+'/')===0)try{await sb.storage.from('images').remove([old])}catch(e){}},'식단을 지웠어요')}
+
+// ----- 신고 (관리자) -----
+function ctRepTarget(r){if(r.k==='post'){const p=ctP(r.r);return p?{h:'#colta-post-'+p.id,t:(p.t||p.x).slice(0,60)}:null}
+ if(r.k==='comment'){const m=db.ct.cm.find(x=>x.id===r.r);return m?{h:'#colta-post-'+m.p,t:m.x.slice(0,60)}:null}
+ if(r.k==='guest'){const g=db.ct.guest.find(x=>x.id===r.r);return g?{h:'#char-'+g.tg,t:g.x.slice(0,60)}:null}
+ if(r.k==='status'){const s=db.ct.st.find(x=>x.id===r.r);return s?{h:'#char-'+s.c,t:s.x.slice(0,60)}:null}
+ if(r.k==='review'){const v=db.ct.rev.find(x=>x.id===r.r);return v?{h:'#colta-lecture-'+v.l,t:'★'.repeat(v.stars)+' '+v.x.slice(0,50)}:null}
+ if(r.k==='lecture'){const L=ctL(r.r);return L?{h:'#colta-lecture-'+L.id,t:L.title}:null}return null}
+const CTK={post:['글','ct_posts'],comment:['댓글','ct_comments'],guest:['방명록','ct_guest'],status:['근황','ct_status'],review:['강의평','ct_reviews'],lecture:['강의','ct_lectures']};
+function ctReportsV(){if(!isAdm){location.hash='colta';return}
+ app.innerHTML=`<div class="wrap ctw">${ctHead('reports')}<h1 class="cth1">신고 ${db.ct.rep.length}건</h1><p class="mu">신고한 사람은 관리자에게만 보여요.</p>
+<div class="ctl">${db.ct.rep.map(r=>{const t=ctRepTarget(r),K=CTK[r.k]||[r.k,''];return `<div class="ctr"><div class="ctrb"><b>${esc(K[0])} · ${t?esc(t.t):'<span class="mu">이미 지워졌어요</span>'}</b><p>${r.why?'이유: '+esc(r.why):'이유를 적지 않았어요'}</p><span class="ctrm"><span>${esc(pn(r.by))} 님이 신고</span><span>${ago(r.ts)}</span></span><div class="acts">${t&&K[1]?`<a class="btn ghost sm" href="${t.h}">보러 가기</a><button class="btn sm" onclick="ctRepDel('${r.id}','${r.k}','${r.r}')">지우기</button>`:''}<button class="btn ghost sm" onclick="ctRepClose('${r.id}')">신고 닫기</button></div></div></div>`}).join('')||'<p class="ctem">들어온 신고가 없어요.</p>'}</div></div>`}
+function ctRepClose(id){ctBusy(()=>ok(sb.from('ct_reports').delete().eq('id',id)),'신고를 닫았어요')}
+function ctRepDel(id,k,r){const K=CTK[k];if(!K)return;if(!confirm('신고된 '+K[0]+'을(를) 지울까요?\n\n되돌릴 수 없어요.'))return;ctBusy(async()=>{await ok(sb.from(K[1]).delete().eq('id',r));await ok(sb.from('ct_reports').delete().eq('row_id',r))},'지웠어요')}
+
+// ----- 캐릭터 프로필 (콜타) -----
+function ctAudStop(){if(ctAud){try{ctAud.pause()}catch(e){}ctAud=null;ctAudId=''}const b=$('#ctmu');if(b)b.classList.remove('on')}
+function ctTheme(tid){const t=db.tracks.find(x=>x.id===tid);if(!t)return;if(ctAud&&ctAudId===tid){ctAudStop();ctProfMusic();return}
+ ctAudStop();bgStop();ctAud=new Audio(t.src);ctAudId=tid;ctAudAt=location.hash;ctAud.loop=true;ctAud.volume=Math.min(1,Math.max(0,((db.prefs.vol==null?70:db.prefs.vol)/100)*tgain(tid)));ctAud.play().catch(()=>toast('재생하지 못했어요'));ctProfMusic()}
+function ctProfMusic(){const b=$('#ctmu');if(!b)return;const on=!!ctAud;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));const s=b.querySelector('svg');if(s)s.outerHTML=SV(on?ICO.pause:ICO.play)}
+function ctProfile(c,L){const me=ctMe(),mine=ctCan(c.id),P=db.ct.posts.filter(p=>p.b==='sns'&&p.c===c.id),G=db.ct.guest.filter(g=>g.tg===c.id),st=ctStOf(c.id),tk=c.theme&&db.tracks.find(t=>t.id===c.theme),A=chCm(c.id);
+ const E=ctEnrOf(c.id),TL=db.ct.lec.filter(l=>l.t===c.id),hasTT=E.length||TL.length||mine;
+ const tabs=[['posts','게시물',P.length,CTI.grid],['guest','방명록',G.filter(g=>!g.par).length,CTI.book],hasTT&&['tt','시간표',E.length,CTI.cal],['works','등장 작품',L.length,ICO.list],['cm','남긴 댓글',A.length,CTI.msg]].filter(Boolean);
+ const tab=tabs.some(t=>t[0]===ctTab)?ctTab:'posts';
+ let body='';
+ if(tab==='posts')body=`${mine&&me&&me.id===c.id?`<div class="acts" style="margin:0 0 14px"><a class="btn" href="#colta-write-sns">${SV(CTI.pen2)} 새 게시물</a></div>`:''}${P.length?`<div class="ctgr">${P.map(p=>`<a class="ctgi${p.im[0]?'':' tx'}" href="#colta-post-${p.id}" aria-label="게시물: ${esc(p.x.slice(0,30)||'사진')}">${p.im[0]?`<img src="${p.im[0]}" alt="" loading="lazy">${p.im.length>1?`<span class="ctgm" aria-hidden="true">${SV(CTI.grid)}</span>`:''}`:`<span>${ctTxt(p.x.slice(0,80))}</span>`}</a>`).join('')}</div>`:'<p class="ctem">아직 게시물이 없어요.</p>'}`;
+ else if(tab==='guest')body=ctGuestV(c,G);
+ else if(tab==='tt')body=`${ctGrid(E,mine?'아직 담은 강의가 없어요. 강의 목록에서 담아 보세요.':'아직 담은 강의가 없어요.')}${mine&&!E.length?`<div class="acts"><a class="btn ghost" href="#colta-lectures">강의 목록 보기</a></div>`:''}${TL.length?`<h3 class="cth3">가르치는 강의</h3><div class="ctl">${TL.map(ctLecRow).join('')}</div>`:''}`;
+ else if(tab==='works')body=`<div>${L.map(row).join('')||'<p class="mu">아직 이 캐릭터가 등장하는 작품이 없습니다.</p>'}</div>`;
+ else body=chCmx(c.id).replace(/<h2 class="h2"[^>]*>[^<]*<\/h2>/,'');
+ return `<div class="ctpro"><div class="ctprh">${av(c.img,c.name).replace('class="av','class="av ctbig')}<div class="ctpri"><h1 style="${chStyle(c.id)}">${esc(c.name)}</h1>${c.role||c.world?`<p class="ctprr">${c.role?`<span class="ctrole">${esc(c.role)}</span>`:''}${c.world?`<span>${esc(c.world)}</span>`:''}</p>`:''}
+<p class="mu mrow">${uchip(c.owner)}<span>의 캐릭터${(c.share||[]).length?' · RP 공유: '+(c.share||[]).map(u=>esc(pn(u))).join(', '):''}</span></p></div></div>
+${c.bio?`<p class="ctbio">${ctTxt(c.bio)}</p>`:''}${c.quote||c.font||c.tcolor?`<p class="cq" style="${c.font?`font-family:'${esc(c.font)}',serif;${fsCss(c.font)}`:''}${cvar(c.tcolor)}">“${esc(c.quote||PVS)}”</p>`:''}
+${st.length?`<div class="ctnow"><span class="ctnowl">근황</span><p>${ctTxt(st[0].x)}</p><span class="mu">${ago(st[0].ts)}</span></div>`:''}
+<div class="acts ctpra">${me&&!mine?`<a class="btn ghost" href="#colta-letter-${me.id}-${c.id}">${SV(CTI.mail)} 편지 쓰기</a>`:''}${mine&&me&&me.id!==c.id?`<button class="btn ghost" onclick="ctAs('${c.id}')">이 캐릭터로 활동하기</button>`:''}${c.owner===ME?`<button class="btn ghost" onclick="location.hash='chars';setTimeout(()=>ced('${c.id}'),0)">프로필 고치기</button>`:''}${tk?`<button type="button" class="btn ghost ctmu" id="ctmu" aria-pressed="false" onclick="ctTheme('${tk.id}')">${SV(ICO.play)}<span>테마곡 · ${esc(tk.name)}</span></button>`:''}${lnk(c)}</div>
+<div class="cttb" role="tablist" aria-label="프로필 내용">${tabs.map(t=>`<button type="button" role="tab" aria-selected="${t[0]===tab}" class="${t[0]===tab?'on':''}" onclick="ctTab='${t[0]}';ctRender(1)">${SV(t[3])}<span>${t[1]}</span><span class="mu">${t[2]}</span></button>`).join('')}</div>
+<div class="ctpb2">${body}</div></div>`}
+function ctGuestV(c,G){const me=ctMe(),tops=G.filter(g=>!g.par||!G.some(x=>x.id===g.par)),kids=id=>G.filter(g=>g.par===id).sort((a,b)=>a.ts-b.ts);
+ const one=(g,sub)=>{const ed=ctEd&&ctEd.k==='g'&&ctEd.id===g.id,mine=ctOwnG(g),host=ctCan(c.id);
+  return `<div class="cm${mine?' me':''}"${sub?' style="margin-left:28px"':''}>${sub?`<span class="rpa">${SV(ICO.upto)}</span>`:''}<a href="#char-${g.c}">${ctAv(g.c,34)}</a><div style="flex:1;min-width:0"><div class="cmh">${ctNm(g.c)}<span class="mu"> ${ago(g.ts)}</span></div>
+${ed?`<textarea id="ctee" rows="3" maxlength="500" aria-label="방명록 고치기">${esc(g.x)}</textarea><div class="acts"><button class="btn" onclick="ctGSave('${g.id}')">저장</button><button class="btn ghost" onclick="ctEd=null;ctRender(1)">취소</button></div>`:`<p class="cmt ctx">${ctTxt(g.x)}</p>`}
+<div class="cmb"><span class="cbsp"></span>${!sub&&me?`<button type="button" class="cib" title="답글 달기" aria-label="답글 달기" onclick="ctGre='${g.id}';ctRender(1);const t=$('#ctgx');if(t)t.focus()">${SV(ICO.reply)}</button>`:''}${mine||isAdm?`<button type="button" class="cib" title="수정" aria-label="수정" onclick="ctEd={k:'g',id:'${g.id}'};ctRender(1)">${SV(ICO.pen)}</button>`:''}${mine||host||isAdm?`<button type="button" class="cib del" title="삭제" aria-label="삭제" onclick="ctGDel('${g.id}')">${SV(ICO.trash)}</button>`:''}${!mine?`<button type="button" class="cib" title="신고" aria-label="신고" onclick="ctReport('guest','${g.id}')">${SV(CTI.flag)}</button>`:''}</div></div></div>`};
+ const re=ctGre&&G.find(g=>g.id===ctGre);
+ return `${me?`<div class="cmf ctf" id="ctgf"><div id="fdz"></div>${re?`<p class="mu" style="margin:0 0 6px">${esc((chById(re.c)||{name:''}).name)}에게 답글 <button class="lk" onclick="ctGre=null;ctRender(1)">취소</button></p>`:''}<p class="mu" style="margin:0 0 6px"><b style="${chStyle(me.id)}">${esc(me.name)}</b>(으)로 ${me.id===c.id?'방명록에 답해요':'방명록을 남겨요'}</p><textarea id="ctgx" rows="2" maxlength="500" placeholder="${esc(c.name)}에게 한마디" aria-label="방명록"></textarea><div class="acts"><button class="btn" onclick="ctGAdd('${c.id}')">남기기</button></div></div>`:''}
+<div class="cms ctcs">${tops.map(g=>one(g)+kids(g.id).map(k=>one(k,1)).join('')).join('')||'<p class="ctem">아직 방명록이 비어 있어요.</p>'}</div>`}
+function ctGAdd(tid){const me=ctMe();if(!me)return ctNoChar();const x=mlt($('#ctgx').value);if(!x){toast('내용을 적어 주세요');return}
+ const par=ctGre&&db.ct.guest.some(g=>g.id===ctGre&&g.tg===tid)?ctGre:null;
+ ctBusy(async()=>{await ok(sb.from('ct_guest').insert({id:rid(),target:tid,character_id:me.id,author:UID,parent:par,body:x.slice(0,500)}));ctGre=null},'방명록을 남겼어요')}
+function ctGSave(id){const x=mlt($('#ctee').value);if(!x){toast('내용을 적어 주세요');return}ctBusy(async()=>{await ok(sb.from('ct_guest').update({body:x.slice(0,500),updated_at:new Date().toISOString()}).eq('id',id));ctEd=null},'고쳤어요')}
+function ctGDel(id){if(!confirm('이 방명록을 지울까요?\n\n되돌릴 수 없어요.'))return;ctBusy(()=>ok(sb.from('ct_guest').delete().eq('id',id)),'지웠어요')}
+
+// ----- 관리자: 콜타 공개 스위치 -----
+const ctAdmPanel=()=>!isAdm?'':`<h2 class="h2" style="margin-top:36px">콜타</h2>${CTON?`<label class="ck"><input type="checkbox" id="cto"${CTOPEN?' checked':''} onchange="ctOpenSet(this)">모두에게 열기 <span class="mu">끄면 관리자에게만 보여요. 꺼 둔 동안에도 관리자는 콜타를 쓰고 시험해 볼 수 있어요</span></label>`:'<p class="mu">Supabase에서 <b>upgrade-25.sql</b>을 실행하면 콜타를 쓸 수 있어요. 처음에는 관리자에게만 보여요.</p>'}`;
+function ctOpenSet(el){if(!isAdm)return;const v=!!el.checked;
+ if(v&&!confirm('콜타를 모든 회원에게 열까요?\n\n메뉴에 ‘콜타’가 생기고 누구나 들어올 수 있어요.')){el.checked=false;return}
+ if(!v&&!confirm('콜타를 다시 관리자에게만 보이게 할까요?\n\n그동안 쓴 글은 지워지지 않아요.')){el.checked=true;return}
+ el.disabled=true;
+ ok(sb.from('site_flags').upsert({key:'colta_open',value:v,updated_at:new Date().toISOString()})).then(()=>{CTOPEN=v;if(db.ct)db.ct.open=v;navUI();toast(v?'콜타를 모두에게 열었어요':'콜타를 관리자에게만 보이게 했어요')},e=>{console.error(e);el.checked=!v;toast('바꾸지 못했어요: '+((e&&e.message)||e))}).finally(()=>{el.disabled=false})}
+
+// ----- 알림 -----
+function ctNotes(add){if(!db.ct||!db.ct.on)return;const my=new Set(ctMine().map(c=>c.id)),nm=id=>(chById(id)||{name:'?'}).name;
+ const myPost=p=>p.b==='anon'?((db.ct.an['p'+p.id]||{}).au===ME):(my.has(p.c));
+ db.ct.cm.forEach(m=>{if(ctOwnC(m))return;const p=ctP(m.p);if(!p)return;const who=ctCmPlain(m),pm=m.par&&db.ct.cm.find(x=>x.id===m.par),img=m.n!=null?'':(chById(m.c)||{}).img;
+  if(pm&&ctOwnC(pm))add({k:'ctr'+m.id,ts:m.ts,t:`${who}: ${m.x.slice(0,50)}`,sub:`콜타 · 내 댓글에 답글`,href:`#colta-post-${p.id}`,img,name:who});
+  else if(myPost(p))add({k:'ctc'+m.id,ts:m.ts,t:`${who}: ${m.x.slice(0,50)}`,sub:`콜타 · ${p.b==='sns'?nm(p.c)+'의 게시물':'‘'+(p.t||'글')+'’'}에 댓글`,href:`#colta-post-${p.id}`,img,name:who})});
+ db.ct.guest.forEach(g=>{if(g.au===ME||!my.has(g.tg))return;add({k:'ctg'+g.id,ts:g.ts,t:`${nm(g.c)}: ${g.x.slice(0,50)}`,sub:`콜타 · ${nm(g.tg)}의 방명록`,href:`#char-${g.tg}`,img:(chById(g.c)||{}).img,name:nm(g.c)})});
+ db.ct.let.forEach(l=>{if(l.au===ME||!my.has(l.t))return;add({k:'ctl'+l.id,ts:l.ts,t:`${nm(l.f)} → ${nm(l.t)}`,sub:l.rd?'콜타 · 편지가 왔어요':'콜타 · 새 편지가 왔어요',href:`#colta-letter-${l.t}-${l.f}`,img:(chById(l.f)||{}).img,name:nm(l.f)})});
+ db.ct.rev.forEach(r=>{if(r.au===ME)return;const L=ctL(r.l);if(!L||!my.has(L.t))return;add({k:'ctv'+r.id,ts:r.up||r.ts,t:`${nm(r.c)}: ${'★'.repeat(r.stars)} ${r.x.slice(0,40)}`,sub:`콜타 · ‘${L.title}’에 강의평`,href:`#colta-lecture-${L.id}`,img:(chById(r.c)||{}).img,name:nm(r.c)})})}
+
+
+function route(){if(!ME){vAuth();return}drRun();if(location.hash!==ctAudAt)ctAudStop();wpClose();document.body.classList.remove('rview','ruih');ruiY=0;clearTimeout(ruiT);const p=(location.hash.slice(1)||'home').split('-');if(p[0]!=='read'&&p[0]!=='series')bgStop();if(p[0]!=='rev')rev=null;if(p[0]!=='read'){rcid=null;wpLast=''}if(p[0]!=='notice'&&p[0]!=='notices')nedit=null;pvClose();
+const m={series:()=>{if(ordS&&ordS!==p[1])ordS=null;vSeries(p[1])},read:()=>vRead(p[1],p[2]),write:()=>vWrite(p[1],p[2]),rev:()=>vRev(p[1],p[2]),edit:()=>vEdit(p[1]),new:()=>vNew(p[1]),chars:()=>{ceid=null;avData='';vChars()},char:()=>{if(chc!==p[1]){chc=p[1];chp=1;ctTab='';ctGre=null;ctEd=null}vChar(p[1])},colta:()=>{if(location.hash!==ctLastH){ctLastH=location.hash;ctEd=null;ctStar=0;if(p[1]!=='post')ctRe=null;if(!['board','post'].includes(p[1]))ctLim=20;if(p[1]!=='lecnew'&&p[1]!=='lecedit')ctSlots=null}vColta(p[1],p[2],p[3])},user:()=>vUser(p[1]),cast:()=>vCast(p[1],p[2]),settings:vSet,music:vMusic,alerts:vAlerts,notices:vNotices,notice:()=>vNotice(p[1]),mine:vMine};
 (Object.prototype.hasOwnProperty.call(m,p[0])?m[p[0]]:vHome)();bellUI();navUI();verUI();wfInit();fxWatch();document.body.classList.toggle('fxoff',!!db.prefs.fxOff);hh();onJoin();onTrack();window.scrollTo(0,0);if(p[0]==='home'||p[0]==='series')stale()}
 addEventListener('hashchange',route);
 boot();
