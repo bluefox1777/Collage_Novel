@@ -2546,7 +2546,7 @@ function hh(){const h=document.querySelector('header');if(h)document.documentEle
 addEventListener('resize',hh);
 const NVM={home:'home',series:'home',read:'home',mine:'mine',write:'mine',rev:'mine',edit:'mine',cast:'mine',new:'mine',chars:'chars',char:'chars',music:'music',notices:'notices',notice:'notices',settings:'settings',colta:'colta'};
 function navUI(){const k=NVM[(location.hash.slice(1)||'home').split('-')[0]]||'';
- const cn=document.querySelector('.hd nav>a[data-nv="colta"]');if(cn)cn.hidden=!ctVis();
+ const cn=document.querySelector('.hd nav>a[data-nv="colta"]');if(cn)cn.hidden=!(ctVis()||(isAdm&&!!ctErr));
  document.querySelectorAll('.hd nav>a[data-nv]').forEach(a=>{const on=a.dataset.nv===k;a.classList.toggle('on',on);
   if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function bellUI(){const b=$('#bl');if(!b||!b.classList)return;const k=ME?nUnread():0;b.innerHTML=SV(ICO.bell)+(k?`<span class="nb">${k>99?'99+':k}</span>`:'')}
@@ -2706,7 +2706,7 @@ const CTI={msg:`<path d='M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 1
  room:`<path d='M12 21s-6.5-5.4-6.5-11a6.5 6.5 0 0 1 13 0c0 5.6-6.5 11-6.5 11z'/><circle cx='12' cy='10' r='2.3'/>`,
  cal:`<rect x='3.5' y='5' width='17' height='15' rx='2'/><path d='M3.5 10h17M8 3v4M16 3v4'/>`,
  cl:`<path d='m14.5 6-6 6 6 6'/>`,cr:`<path d='m9.5 6 6 6-6 6'/>`};
-let CTON=false,CTOPEN=false,ctAt=0,ctLim=20,ctRe=null,ctEd=null,ctImg=[],ctTab='',ctAud=null,ctAudId='',ctAudAt='',ctGre=null,ctPq='',ctRoleF='',ctLq='',ctStar=0,ctLastH='',ctSlots=null,ctMImg=null;
+let ctErr='',CTON=false,CTOPEN=false,ctAt=0,ctLim=20,ctRe=null,ctEd=null,ctImg=[],ctTab='',ctAud=null,ctAudId='',ctAudAt='',ctGre=null,ctPq='',ctRoleF='',ctLq='',ctStar=0,ctLastH='',ctSlots=null,ctMImg=null;
 const ctEmpty=()=>({on:false,open:false,posts:[],cm:[],an:{},guest:[],st:[],let:[],rep:[],lec:[],enr:[],rev:[],menu:[],mw:new Set()});
 // 콜타가 보이는지: 표가 준비되어 있고, 관리자이거나 모두에게 열렸을 때
 const ctVis=()=>CTON&&(isAdm||CTOPEN);
@@ -2728,10 +2728,10 @@ const ctHd=k=>/^\d{8}$/.test(k||'')?k.slice(0,4)+'-'+k.slice(4,6)+'-'+k.slice(6)
 const ctMenuRow=m=>({id:nid(m.id),day:m.day,meal:m.meal,items:(m.items||[]).filter(Boolean),note:m.note||'',img:urlI(m.image),au:nid(m.author),ts:Date.parse(m.updated_at||m.created_at)||0});
 async function ctFetch(){
  // 스위치 표부터 본다. 없으면 아직 upgrade-25.sql 을 안 돌린 것이라 나머지는 묻지 않는다
- const fl=await sb.from('site_flags').select('*');if(fl.error)return ctEmpty();
+ const fl=await sb.from('site_flags').select('*');if(fl.error){ctErr=fl.error.message||String(fl.error);return ctEmpty()}
  const day=new Date(Date.now()-864e5).toISOString(),q=t=>sb.from(t).select('*'),t0=ctToday(),m0=ctPlus(ctMon(t0),-35),m1=ctPlus(ctMon(t0),41);
  const R=await Promise.all([sb.from('ct_posts').select('*').order('created_at',{ascending:false}).limit(1000),sb.from('ct_comments').select('*').order('created_at'),q('ct_anon'),sb.from('ct_guest').select('*').order('created_at',{ascending:false}),sb.from('ct_status').select('*').gte('created_at',day).order('created_at',{ascending:false}),sb.from('ct_letters').select('*').order('created_at'),isAdm?sb.from('ct_reports').select('*').order('created_at',{ascending:false}):Promise.resolve({data:[]}),sb.from('ct_lectures').select('*').order('created_at'),q('ct_enroll'),sb.from('ct_reviews').select('*').order('created_at',{ascending:false}),sb.from('ct_menus').select('*').gte('day',m0).lte('day',m1)]);
- if(R.some(r=>r.error))return ctEmpty();
+ const bad=R.find(r=>r.error);if(bad){ctErr=bad.error.message||String(bad.error);return ctEmpty()}ctErr='';
  const [po,cm,an,gu,st,le,rp,lc,en,rv,mn]=R.map(r=>r.data||[]),T=x=>Date.parse(x)||0,o=ctEmpty();o.on=true;
  const f=(fl.data||[]).find(x=>x.key==='colta_open');o.open=!!(f&&f.value===true);
  o.posts=po.map(p=>({id:nid(p.id),b:p.board,c:nid(p.character_id),au:nid(p.author),t:p.title||'',x:p.body||'',im:(p.images||[]).map(urlI).filter(Boolean),mu:p.menu_id?nid(p.menu_id):'',ts:T(p.created_at),up:T(p.updated_at)}));
@@ -2786,8 +2786,9 @@ ${!CTOPEN?'<p class="ctadm">지금은 관리자에게만 보여요. 설정 맨 �
 <nav class="ctn" aria-label="콜타 메뉴">${T('feed','#colta','피드')}${T('board','#colta-board-free','게시판')}${T('lec','#colta-lectures','강의')}${T('menu','#colta-menu','학식')}${T('letters','#colta-letters','편지',u?`<span class="ctnb">${u}</span>`:'')}${T('people','#colta-people','캐릭터')}${isAdm?T('reports','#colta-reports','신고',rp?`<span class="ctnb">${rp}</span>`:''):''}</nav>
 ${me?'':'<p class="ctwarn">콜타에서는 캐릭터로만 글을 쓸 수 있어요. 구경은 자유롭게 할 수 있고, 글을 쓰려면 캐릭터를 먼저 만들어 주세요.</p>'}`}
 
+const ctWhy=()=>{const e=ctErr||'';if(/permission denied/i.test(e))return '콜타 표를 읽을 권한이 없어요. Supabase에서 <b>upgrade-26.sql</b>을 실행해 주세요.';if(/does not exist|schema cache|Could not find/i.test(e))return '콜타를 열려면 Supabase에서 <b>upgrade-25.sql</b>을 한 번 실행해야 해요.';return e?'콜타 표를 불러오지 못했어요.':'콜타를 열려면 Supabase에서 <b>upgrade-25.sql</b>을 한 번 실행해야 해요.'};
 function vColta(a,b,c){ctStale();ctAudStop();
- if(!db.ct||!db.ct.on){if(!isAdm)return vHome();app.innerHTML=`<div class="wrap"><h1>콜타</h1><p class="mu">콜타를 열려면 Supabase에서 <b>upgrade-25.sql</b>을 한 번 실행해야 해요.</p></div>`;return}
+ if(!db.ct||!db.ct.on){if(!isAdm)return vHome();app.innerHTML=`<div class="wrap"><h1>콜타</h1><p class="mu">${ctWhy()}</p>${ctErr?`<p class="mu" style="font-size:12px">서버가 알려 준 내용: <code>${esc(ctErr)}</code></p>`:''}</div>`;return}
  if(!ctVis())return vHome();
  const V={'':ctFeedV,board:()=>ctBoardV(b),post:()=>ctPostV(b),write:()=>ctWriteV(b,null,c),edit:()=>ctWriteV(null,b),letters:ctLettersV,letter:()=>ctLetterV(b,c),people:ctPeopleV,reports:ctReportsV,lectures:ctLecV,lecture:()=>ctLecOneV(b),lecnew:()=>ctLecFormV(''),lecedit:()=>ctLecFormV(b),menu:()=>ctMenuV(b)};
  (V[a||'']||ctFeedV)()}
@@ -3146,7 +3147,7 @@ function ctGSave(id){const x=mlt($('#ctee').value);if(!x){toast('내용을 적�
 function ctGDel(id){if(!confirm('이 방명록을 지울까요?\n\n되돌릴 수 없어요.'))return;ctBusy(()=>ok(sb.from('ct_guest').delete().eq('id',id)),'지웠어요')}
 
 // ----- 관리자: 콜타 공개 스위치 -----
-const ctAdmPanel=()=>!isAdm?'':`<h2 class="h2" style="margin-top:36px">콜타</h2>${CTON?`<label class="ck"><input type="checkbox" id="cto"${CTOPEN?' checked':''} onchange="ctOpenSet(this)">모두에게 열기 <span class="mu">끄면 관리자에게만 보여요. 꺼 둔 동안에도 관리자는 콜타를 쓰고 시험해 볼 수 있어요</span></label>`:'<p class="mu">Supabase에서 <b>upgrade-25.sql</b>을 실행하면 콜타를 쓸 수 있어요. 처음에는 관리자에게만 보여요.</p>'}`;
+const ctAdmPanel=()=>!isAdm?'':`<h2 class="h2" style="margin-top:36px">콜타</h2>${CTON?`<label class="ck"><input type="checkbox" id="cto"${CTOPEN?' checked':''} onchange="ctOpenSet(this)">모두에게 열기 <span class="mu">끄면 관리자에게만 보여요. 꺼 둔 동안에도 관리자는 콜타를 쓰고 시험해 볼 수 있어요</span></label>`:`<p class="mu">${ctWhy()} 처음에는 관리자에게만 보여요.</p>${ctErr?`<p class="mu" style="font-size:12px">서버가 알려 준 내용: <code>${esc(ctErr)}</code></p>`:''}`}`;
 function ctOpenSet(el){if(!isAdm)return;const v=!!el.checked;
  if(v&&!confirm('콜타를 모든 회원에게 열까요?\n\n메뉴에 ‘콜타’가 생기고 누구나 들어올 수 있어요.')){el.checked=false;return}
  if(!v&&!confirm('콜타를 다시 관리자에게만 보이게 할까요?\n\n그동안 쓴 글은 지워지지 않아요.')){el.checked=true;return}
