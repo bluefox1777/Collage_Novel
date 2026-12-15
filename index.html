@@ -938,6 +938,22 @@ body.fxoff .ltr.new .ltb i.fc{animation:none}
 .ctmep textarea,.ctmep input[type=text],.ctmep #ctmn{width:100%}
 @media (max-width:480px){.ctdy{gap:3px}.ctdy a{padding:6px 0 9px}.ctdy a b{font-size:15px}.ctgt{grid-template-columns:34px repeat(5,minmax(50px,1fr))}}
 
+.chw{border-bottom:1px solid var(--line)}
+.chw .row{border-bottom:0}
+.ches{margin:-8px 0 0;padding:0 0 18px;min-width:0}
+.chw .row:has(.th)+.ches{margin-left:138px}
+.chet{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.chet b{color:var(--ink)}
+.chel2{display:flex;flex-wrap:wrap;gap:6px}
+.che{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.3}
+.che:hover{border-color:var(--ac)}
+.che b{flex:none;color:var(--ac);font-weight:700}
+.che span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:15em}
+.che i{flex:none;font-style:normal;font-size:11px;font-weight:600;padding:0 6px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.che i.chel{border-color:var(--ac);color:var(--ac)}
+.chmore{margin-top:8px}
+.chmore summary{cursor:pointer;font-size:13px;color:var(--mute);margin-bottom:8px}
+@media (max-width:560px){.ches,.chw .row:has(.th)+.ches{margin-left:0}.che span{max-width:10em}}
 </style>
 </head>
 <body>
@@ -2017,6 +2033,18 @@ const castE=e=>(e.cast||[]).map(id=>db.chars.find(c=>c.id===id)).filter(Boolean)
 const sCast=s=>({cast:(s.cast||[]).slice(),leads:(s.leads||[]).slice(),guests:(s.guests||[]).slice()});
 const epCast=s=>{const o=[];((s&&s.eps)||[]).forEach(e=>(e.cast||[]).forEach(x=>{if(!o.includes(x))o.push(x)}));return o};
 const castL=s=>sCast(s).cast.map(id=>db.chars.find(c=>c.id===id)).filter(Boolean);
+// 캐릭터가 나오는 회차: 등장인물·장면 시점에 들어 있는 회차 (읽을 수 있는 것만)
+const chEsV=s=>isCo(s)?s.eps:pub(s);
+const chIn=(e,id)=>(e.cast||[]).includes(id)||e.povc===id||Object.values(e.psc||{}).includes(id);
+const chEps=(s,id)=>chEsV(s).map((e,i)=>({e,n:i+1})).filter(x=>chIn(x.e,id));
+const chSeries=id=>db.series.filter(s=>!blk(s)&&(castL(s).some(c=>c.id===id)||chEps(s,id).length));
+const CHEN=12;
+function chEpTag(s,x,id){const e=x.e,lead=(e.leads||[]).includes(id),pov=e.povc===id||Object.values(e.psc||{}).includes(id);
+ return `<a class="che" href="#read-${s.id}-${e.id}" title="${esc(e.title)}"><b>${s.kind==='short'?'단편':x.n+'화'}</b><span>${esc(e.title)}</span>${lead?'<i class="chel">주요</i>':''}${pov?'<i class="chep">시점</i>':''}${e.st!=='공개'?'<i class="chex">비공개</i>':''}</a>`}
+function chRow(s,id){const E=chEps(s,id);
+ if(!E.length)return `<div class="chw">${row(s)}</div>`;
+ const a=E.slice(0,CHEN),b=E.slice(CHEN);
+ return `<div class="chw">${row(s)}<div class="ches"><p class="chet">등장 회차 <b>${E.length}</b>편</p><div class="chel2">${a.map(x=>chEpTag(s,x,id)).join('')}</div>${b.length?`<details class="chmore"><summary>${b.length}편 더 보기</summary><div class="chel2">${b.map(x=>chEpTag(s,x,id)).join('')}</div></details>`:''}</div></div>`}
 let relE=null;
 const relN=k=>k.slice(0,2)==='g:'?k.slice(2):((chById(k)||{}).name||'');
 const relHas=(e,id)=>!!(e&&e.rel&&e.rel[id]&&Object.keys(e.rel[id]).some(k=>{const v=e.rel[id][k];return v&&(v.e||v.r||v.q||v.d)}));
@@ -2162,9 +2190,9 @@ function csv(){const n=$('#cn').value.trim(),my=db.chars.filter(c=>c.owner===ME)
 function cdl(id){const c=db.chars.find(x=>x.id===id&&x.owner===ME);if(!c)return;
 if(!confirm('캐릭터 ‘'+c.name+'’을(를) 삭제할까요?\n\n작품의 등장인물 목록에서도 빠지고 되돌릴 수 없어요.\n이 캐릭터로 쓴 RP 댓글은 그대로 남아요.'))return;
 db.chars=db.chars.filter(x=>x.id!==id);db.series.forEach(s=>s.eps.forEach(e=>{e.cast=(e.cast||[]).filter(x=>x!==id)}));save();toast('캐릭터를 삭제했어요');ceid=null;avData='';vChars()}
-function vChar(id){const c=db.chars.find(x=>x.id===id);if(!c)return vHome();const L=db.series.filter(s=>castL(s).some(c=>c.id===id)&&!blk(s));
+function vChar(id){const c=db.chars.find(x=>x.id===id);if(!c)return vHome();const L=chSeries(id);
  if(ctVis()){ctStale();app.innerHTML=`<div class="wrap ctw">${ctProfile(c,L)}<details class="box" style="margin:8px 0 24px"><summary class="mu" style="cursor:pointer;padding:12px 0 4px">이 캐릭터의 내 별명 정하기</summary><label>이 캐릭터의 내 별명 <span class="mu">내 화면의 소설에서만 이 이름으로 보여요</span><input id="al" maxlength="20" value="${esc((db.prefs.alias||{})[c.id]||'')}"></label><div class="acts"><button class="btn" onclick="asv('${c.id}')">별명 저장</button></div></details></div>`;if(ctAud&&ctAudId)ctProfMusic();return}
- app.innerHTML=`<div class="wrap"><div class="sh">${av(c.img,c.name).replace('class="av"','class="av lgav"')}<div><h1 style="${chStyle(c.id)}">${esc(c.name)}</h1><p class="mu mrow">${uchip(c.owner)}<span>의 캐릭터${(c.share||[]).length?' · RP 공유: '+(c.share||[]).map(u=>esc(pn(u))).join(', '):''}</span></p>${c.quote||c.font||c.tcolor?`<p class="cq" style="${c.font?`font-family:'${esc(c.font)}',serif;${fsCss(c.font)}`:''}${cvar(c.tcolor)}">“${esc(c.quote||PVS)}”</p>`:''}${lnk(c)?`<div class="acts">${lnk(c)}</div>`:''}</div></div><div class="box" style="margin:0 0 24px"><label>이 캐릭터의 내 별명 <span class="mu">내 화면의 소설에서만 이 이름으로 보여요</span><input id="al" maxlength="20" value="${esc((db.prefs.alias||{})[c.id]||'')}"></label><div class="acts"><button class="btn" onclick="asv('${c.id}')">별명 저장</button></div></div><h2 class="h2">등장하는 작품 ${L.length}개</h2><div>${L.map(row).join('')||'<p class="mu">아직 이 캐릭터가 등장하는 작품이 없습니다.</p>'}</div>${chCmx(id)}</div>`}
+ app.innerHTML=`<div class="wrap"><div class="sh">${av(c.img,c.name).replace('class="av"','class="av lgav"')}<div><h1 style="${chStyle(c.id)}">${esc(c.name)}</h1><p class="mu mrow">${uchip(c.owner)}<span>의 캐릭터${(c.share||[]).length?' · RP 공유: '+(c.share||[]).map(u=>esc(pn(u))).join(', '):''}</span></p>${c.quote||c.font||c.tcolor?`<p class="cq" style="${c.font?`font-family:'${esc(c.font)}',serif;${fsCss(c.font)}`:''}${cvar(c.tcolor)}">“${esc(c.quote||PVS)}”</p>`:''}${lnk(c)?`<div class="acts">${lnk(c)}</div>`:''}</div></div><div class="box" style="margin:0 0 24px"><label>이 캐릭터의 내 별명 <span class="mu">내 화면의 소설에서만 이 이름으로 보여요</span><input id="al" maxlength="20" value="${esc((db.prefs.alias||{})[c.id]||'')}"></label><div class="acts"><button class="btn" onclick="asv('${c.id}')">별명 저장</button></div></div><h2 class="h2">등장하는 작품 ${L.length}개</h2><div>${L.map(s=>chRow(s,id)).join('')||'<p class="mu">아직 이 캐릭터가 등장하는 작품이 없습니다.</p>'}</div>${chCmx(id)}</div>`}
 function chCm(id){const o=[];db.series.forEach(s=>{if(blk(s))return;pub(s).forEach(e=>(e.cm||[]).forEach(m=>{if(m.cid===id)o.push({s,e,m})}))});
  return o.sort((a,b)=>(b.m.ts||0)-(a.m.ts||0))}
 const CHP=12;let chp=1;
@@ -3123,7 +3151,7 @@ function ctProfile(c,L){const me=ctMe(),mine=ctCan(c.id),P=db.ct.posts.filter(p=
  if(tab==='posts')body=`${mine&&me&&me.id===c.id?`<div class="acts" style="margin:0 0 14px"><a class="btn" href="#colta-write-sns">${SV(CTI.pen2)} 새 게시물</a></div>`:''}${P.length?`<div class="ctgr">${P.map(p=>`<a class="ctgi${p.im[0]?'':' tx'}" href="#colta-post-${p.id}" aria-label="게시물: ${esc(p.x.slice(0,30)||'사진')}">${p.im[0]?`<img src="${p.im[0]}" alt="" loading="lazy">${p.im.length>1?`<span class="ctgm" aria-hidden="true">${SV(CTI.grid)}</span>`:''}`:`<span>${ctTxt(p.x.slice(0,80))}</span>`}</a>`).join('')}</div>`:'<p class="ctem">아직 게시물이 없어요.</p>'}`;
  else if(tab==='guest')body=ctGuestV(c,G);
  else if(tab==='tt')body=`${ctGrid(E,mine?'아직 담은 강의가 없어요. 강의 목록에서 담아 보세요.':'아직 담은 강의가 없어요.')}${mine&&!E.length?`<div class="acts"><a class="btn ghost" href="#colta-lectures">강의 목록 보기</a></div>`:''}${TL.length?`<h3 class="cth3">가르치는 강의</h3><div class="ctl">${TL.map(ctLecRow).join('')}</div>`:''}`;
- else if(tab==='works')body=`<div>${L.map(row).join('')||'<p class="mu">아직 이 캐릭터가 등장하는 작품이 없습니다.</p>'}</div>`;
+ else if(tab==='works')body=`<div>${L.map(x=>chRow(x,c.id)).join('')||'<p class="mu">아직 이 캐릭터가 등장하는 작품이 없습니다.</p>'}</div>`;
  else body=chCmx(c.id).replace(/<h2 class="h2"[^>]*>[^<]*<\/h2>/,'');
  return `<div class="ctpro"><div class="ctprh">${av(c.img,c.name).replace('class="av','class="av ctbig')}<div class="ctpri"><h1 style="${chStyle(c.id)}">${esc(c.name)}</h1>${c.role||c.world?`<p class="ctprr">${c.role?`<span class="ctrole">${esc(c.role)}</span>`:''}${c.world?`<span>${esc(c.world)}</span>`:''}</p>`:''}
 <p class="mu mrow">${uchip(c.owner)}<span>의 캐릭터${(c.share||[]).length?' · RP 공유: '+(c.share||[]).map(u=>esc(pn(u))).join(', '):''}</span></p></div></div>
