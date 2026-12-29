@@ -958,10 +958,30 @@ body.fxoff .ltr.new .ltb i.fc{animation:none}
 .ehid svg{width:13px;height:13px;flex:none}
 .wauto{margin:4px 0 8px;font-size:13px}
 .aist{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-.aist span{display:flex;flex-direction:column;align-items:center;min-width:84px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.aist span{display:flex;flex-direction:column;align-items:center;flex:1 1 64px;max-width:120px;min-width:0;padding:10px 6px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .aist b{font-size:22px;line-height:1.1}
 .aist small{font-size:13px;font-weight:600;margin-left:2px}
 .aist i{font-style:normal;font-size:12px;color:var(--mute);margin-top:2px}
+.aimd{border:0;padding:0;margin:6px 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:8px}
+.aimd legend{font-weight:600;font-size:14px;margin-bottom:8px;padding:0}
+.aimd .aimo{margin:0}
+.aimo{display:flex;flex-direction:column;gap:2px;padding:10px 12px 10px 36px;position:relative;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer}
+.aimo input[type=radio]{position:absolute;left:12px;top:13px;margin:0;width:16px;height:16px;padding:0;min-height:0;accent-color:var(--ac)}
+.aimo.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.aimo .mu{font-size:12.5px;margin:0}
+.aiws{border:1px solid var(--line);border-radius:12px;padding:10px 14px 14px;margin:0 0 16px;background:var(--card)}
+.aiws legend{font-weight:600;font-size:14px;padding:0 6px}
+.aiws legend .mu{font-weight:400;font-size:12.5px}
+.aiwh,.aiwr{display:grid;grid-template-columns:minmax(0,1fr) 96px 96px;align-items:center;gap:8px}
+.aiwh{font-size:12px;color:var(--mute);padding:4px 0 6px;border-bottom:1px solid var(--line)}
+.aiwh span:not(:first-child){text-align:center}
+.aiwr{padding:8px 0;border-bottom:1px solid var(--line)}
+.aiwt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.aiwt small{font-weight:400;margin-left:6px;font-size:12px}
+.aiwc{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font-size:13px;cursor:pointer}
+.aiwc input{width:18px;height:18px;margin:0;padding:0;min-height:0;accent-color:var(--ac)}
+.aiwc.off{opacity:.45;cursor:default}
+@media (max-width:480px){.aiwh,.aiwr{grid-template-columns:minmax(0,1fr) 72px 72px}}
 .aipl{display:block;margin-top:14px}
 .aipl textarea{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55;white-space:pre-wrap}
 .aihow{margin-top:16px}
@@ -3211,16 +3231,25 @@ function ctNotes(add){if(!db.ct||!db.ct.on)return;const my=new Set(ctMine().map(
 // ===================== AI 열람용 캐릭터 자료 =====================
 // 캐릭터의 프로필·등장 회차·회차별 대사·인물 관계·RP 댓글을 AI가 읽기 좋은 글 하나로 모은다.
 // 지금 로그인한 사람이 볼 수 있는 것만 담는다 (공개 회차, 쓴 사람·공동 작가에게는 비공개 회차도).
-let aiCtx=false;
+// 담는 범위: say 대사만 · ctx 대사와 앞뒤 문단 · full 회차 전문
+let aiMode='say';
 const AIDL=`<path d='M12 4v11'/><path d='m7 10 5 5 5-5'/><path d='M5 20h14'/>`;
 const AIBLK='p,div,li,blockquote,h1,h2,h3,h4,h5,h6';
 const aiT=x=>String(x||'').replace(/[\u200b\ufeff]/g,'').replace(/\u00a0/g,' ').replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').trim();
 // 회차 본문을 문단(가장 안쪽 블록) 단위로 나눈다. 장면 구분선은 '---'
 function aiBlocks(html){const d=document.createElement('div');d.innerHTML=html||'';const out=[];
- const walk=n=>{for(const x of n.childNodes){if(x.nodeType!==1)continue;const t=x.tagName;
-  if(t==='HR'){out.push({hr:1});continue}
-  if(x.matches(AIBLK)){if(x.querySelector(AIBLK+',hr'))walk(x);else out.push({el:x});continue}
-  if(x.querySelector(AIBLK+',hr'))walk(x);else out.push({el:x})}};
+ const isBlk=x=>x.tagName==='HR'||x.matches(AIBLK)||!!x.querySelector(AIBLK+',hr');
+ // 문단 틀 밖에 그냥 놓인 글자와 글자 서식은 이어진 것끼리 한 문단으로 묶는다 (건너뛰면 문장이 사라진다)
+ const walk=n=>{let run=[];
+  const flush=()=>{if(!run.length)return;const w=document.createElement('div');run.forEach(y=>w.appendChild(y.cloneNode(true)));run=[];if(aiT(w.textContent))out.push({el:w})};
+  for(const x of n.childNodes){
+   if(x.nodeType===3){run.push(x);continue}
+   if(x.nodeType!==1)continue;
+   if(!isBlk(x)){run.push(x);continue}
+   flush();
+   if(x.tagName==='HR'){out.push({hr:1});continue}
+   if(x.querySelector(AIBLK+',hr'))walk(x);else out.push({el:x})}
+  flush()};
  walk(d);return out}
 // 문단을 글자로: 다른 캐릭터의 대사 앞에는 [이름]을 붙여 누가 말했는지 보이게
 function aiLine(el,id){const c=el.cloneNode(true);
@@ -3230,8 +3259,15 @@ function aiLine(el,id){const c=el.cloneNode(true);
 // 이 캐릭터의 대사만
 function aiSays(el,id){return [...el.querySelectorAll('.dg[data-c="'+id+'"]')].filter(x=>!(x.parentElement&&x.parentElement.closest('.dg[data-c="'+id+'"]'))).map(x=>aiT(x.textContent)).filter(t=>t.replace(/[“”"'‘’\s.…]/g,''))}
 const aiEpName=(s,x)=>`${s.title} ${s.kind==='short'?'(단편)':x.n+'화'} 「${x.e.title}」`;
+// 작품마다 '회차 내용'과 'RP 댓글'을 담을지 고른다 (캐릭터마다 따로 기억, 처음엔 모두 담음)
+const aiSel={};
+const aiS=(id,sid)=>{const m=aiSel[id]||(aiSel[id]={});return m[sid]||(m[sid]={ep:true,cm:true})};
+function aiWorks(id){const L=chSeries(id),C=chCm(id);C.forEach(x=>{if(!L.includes(x.s))L.push(x.s)});
+ return L.map(s=>({s,ne:chEps(s,id).length,nc:C.filter(x=>x.s===s).length}))}
+function aiTog(id,sid,k,v){aiS(id,sid)[k]=v;vAiChar(id)}
+function aiAll(id,v){aiWorks(id).forEach(w=>{const x=aiS(id,w.s.id);x.ep=v;x.cm=v});vAiChar(id)}
 function aiDoc(id){const c=chById(id);if(!c)return {txt:'',n:{}};
- const L=chSeries(id),now=new Date(),N={ep:0,say:0,rel:0,cm:0},o=[];
+ const L=chSeries(id).filter(s=>aiS(id,s.id).ep),now=new Date(),N={ep:0,say:0,rel:0,cm:0},o=[];
  const dt=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
  o.push(`# 캐릭터 자료: ${c.name}`,'',
   `이 문서는 웹소설 사이트 ‘라이브러리 오브 콜라주’에 올라온 캐릭터 ‘${c.name}’의 자료를 모은 것입니다 (${dt} 기준).`,
@@ -3245,6 +3281,12 @@ function aiDoc(id){const c=chById(id);if(!c)return {txt:'',n:{}};
  if(/^https?:\/\//.test(c.link||''))o.push(`- 위키 문서: ${c.link}`);
  if((c.share||[]).length)o.push(`- RP를 함께 쓰는 회원: ${(c.share||[]).map(pn).join(', ')}`);
  o.push('');
+ // 작품 안내 (작품 소개와 작품 공지)
+ if(L.length){o.push('## 등장 작품 안내');
+  L.forEach(s=>{o.push('',`### ${s.title}`,`(${pn(s.author)} · ${s.kind==='short'?'단편':'장편'}${s.status?' · '+s.status:''})`);
+   if(aiT(s.desc))o.push(`- 작품 소개: ${aiT(s.desc).replace(/\n/g,' / ')}`);
+   if(aiT(s.note))o.push(`- 작품 공지: ${aiT(s.note).replace(/\n/g,' / ')}`)});
+  o.push('')}
  // 등장 회차와 대사
  const eps=[];L.forEach(s=>chEps(s,id).forEach(x=>eps.push({s,x})));
  N.ep=eps.length;
@@ -3253,14 +3295,17 @@ function aiDoc(id){const c=chById(id);if(!c)return {txt:'',n:{}};
  eps.forEach(({s,x})=>{const e=x.e,tg=[(e.leads||[]).includes(id)&&'주요 인물',(e.povc===id||Object.values(e.psc||{}).includes(id))&&'시점 인물',e.st!=='공개'&&'비공개 회차'].filter(Boolean);
   o.push(`- ${aiEpName(s,x)}${tg.length?' — '+tg.join(', '):''}`)});
  o.push('');
- o.push(aiCtx?'## 회차별 대사와 앞뒤 문단':'## 회차별 대사');
- o.push(aiCtx?'(▶ 표시가 이 캐릭터의 대사, [이름]은 말한 캐릭터입니다. 앞뒤 문단은 상황을 알려 주는 서술입니다.)':`(이 캐릭터가 한 말만 회차 순서대로 모았습니다.)`);
+ o.push({say:'## 회차별 대사',ctx:'## 회차별 대사와 앞뒤 문단',full:'## 등장 회차 전문'}[aiMode]);
+ o.push({say:'(이 캐릭터가 한 말만 회차 순서대로 모았습니다.)',ctx:'(▶ 표시가 이 캐릭터의 대사, [이름]은 말한 캐릭터입니다. 앞뒤 문단은 상황을 알려 주는 서술입니다.)',full:'(이 캐릭터가 나오는 회차의 본문 전체입니다. ▶ 표시가 이 캐릭터의 대사, [이름]은 말한 캐릭터, ---는 장면이 바뀌는 곳입니다.)'}[aiMode]);
  let any=0;
  eps.forEach(({s,x})=>{const B=aiBlocks(x.e.html),hit=[];
   B.forEach((b,i)=>{if(b.el&&aiSays(b.el,id).length)hit.push(i)});
-  if(!hit.length)return;any=1;o.push('',`### ${aiEpName(s,x)}`);
+  if(!hit.length&&aiMode!=='full')return;any=1;o.push('',`### ${aiEpName(s,x)}`);
   if(x.e.pov)o.push(`(서술 시점: ${x.e.pov}${x.e.povc&&chById(x.e.povc)?' · '+chById(x.e.povc).name:''})`);
-  if(!aiCtx){hit.forEach(i=>aiSays(B[i].el,id).forEach(t=>{o.push('- '+t.replace(/\n/g,' '));N.say++}));return}
+  if(aiMode==='full'){let last='';B.forEach((b,i)=>{const t=b.hr?'---':aiLine(b.el,id);if(!t||(t==='---'&&last==='---'))return;o.push(t);last=t;if(hit.includes(i))N.say+=aiSays(b.el,id).length});
+   if(!hit.length)o.push('(이 회차에는 이 캐릭터의 대사 서식으로 표시된 대사가 없습니다.)');
+   if(aiT(x.e.an))o.push('','(작가의 말) '+aiT(x.e.an).replace(/\n/g,' / '));return}
+  if(aiMode==='say'){hit.forEach(i=>aiSays(B[i].el,id).forEach(t=>{o.push('- '+t.replace(/\n/g,' '));N.say++}));return}
   // 앞뒤 문단까지: 빈 줄은 건너뛰고 글이 있는 앞뒤 문단을 붙인다. 붙어 있는 구간은 하나로 묶는다
   const V=B.map((b,i)=>({b,i,t:b.hr?'---':aiLine(b.el,id)})).filter(v=>v.t),pos=new Map(V.map((v,k)=>[v.i,k]));
   const want=new Set();hit.forEach(i=>{const k=pos.get(i);if(k==null)return;for(let j=k-1;j<=k+1;j++)if(j>=0&&j<V.length)want.add(j)});
@@ -3275,7 +3320,7 @@ function aiDoc(id){const c=chById(id);if(!c)return {txt:'',n:{}};
  N.rel=R.length;
  o.push(`## 인물 관계 (${R.length}개, 회차 순서)`,...(R.length?R:['- 적힌 인물 관계가 없습니다.']),'');
  // RP 댓글 (오래된 것부터), 누구에게 단 답글인지와 달린 답글까지
- const C=chCm(id).slice().reverse();N.cm=C.length;
+ const C=chCm(id).filter(x=>aiS(id,x.s.id).cm).slice().reverse();N.cm=C.length;
  o.push(`## 이 캐릭터의 RP 댓글 (${C.length}개, 오래된 순)`);
  if(!C.length)o.push('- 아직 이 캐릭터로 남긴 댓글이 없습니다.');
  C.forEach(({s,e,m})=>{const all=e.cm||[],par=m.parent&&all.find(y=>y.id===m.parent),es=chEsV(s),n=es.findIndex(y=>y.id===e.id)+1;
@@ -3290,7 +3335,14 @@ function vAiChar(id){const c=chById(id);if(!c)return vHome();const D=aiDoc(id),k
 <h1>AI 열람용 자료 · <span style="${chStyle(c.id)}">${esc(c.name)}</span></h1>
 <p class="mu">ChatGPT 같은 AI에게 이 캐릭터를 알려 줄 때 쓰는 자료예요. 파일로 내려받아 AI 대화창에 첨부하거나, 복사해서 붙여넣어 주세요.<br>지금 내가 볼 수 있는 내용만 담기고, 내려받을 때마다 그 순간의 최신 내용으로 만들어져요.</p>
 <div class="aist"><span><b>${D.n.ep}<small>편</small></b><i>등장 회차</i></span><span><b>${D.n.say}<small>줄</small></b><i>대사</i></span><span><b>${D.n.rel}<small>개</small></b><i>인물 관계</i></span><span><b>${D.n.cm}<small>개</small></b><i>RP 댓글</i></span></div>
-<label class="ck"><input type="checkbox" id="aictx"${aiCtx?' checked':''} onchange="aiCtx=this.checked;vAiChar('${c.id}')">대사마다 앞뒤 문단도 함께 담기 <span class="mu">어떤 상황에서 한 말인지 알기 쉬워요. 파일은 길어져요</span></label>
+<fieldset class="aimd"><legend>회차에서 담을 내용</legend>${[['say','대사만','이 캐릭터가 한 말만. 가장 짧아요'],['ctx','대사와 앞뒤 문단','어떤 상황에서 한 말인지 알 수 있어요'],['full','회차 전문','등장 회차의 본문 전체. 앞뒤 흐름까지 다 보이지만 파일이 가장 길어요']].map(m=>`<label class="aimo${aiMode===m[0]?' on':''}"><input type="radio" name="aimd" value="${m[0]}"${aiMode===m[0]?' checked':''} onchange="aiMode=this.value;vAiChar('${c.id}')"><b>${m[1]}</b><span class="mu">${m[2]}</span></label>`).join('')}</fieldset>
+${(()=>{const W=aiWorks(c.id);if(!W.length)return '';
+ return `<fieldset class="aiws"><legend>담을 작품 <span class="mu">체크를 풀면 그 작품의 회차 내용이나 RP 댓글이 빠져요</span></legend>
+<div class="aiwh"><span>작품</span><span>회차 내용</span><span>RP 댓글</span></div>
+${W.map(w=>{const x=aiS(c.id,w.s.id);return `<div class="aiwr"><span class="aiwt">${esc(w.s.title)}<small class="mu">${esc(pn(w.s.author))}</small></span>
+<label class="aiwc${w.ne?'':' off'}"><input type="checkbox"${x.ep&&w.ne?' checked':''}${w.ne?'':' disabled'} onchange="aiTog('${c.id}','${w.s.id}','ep',this.checked)" aria-label="${esc(w.s.title)} 회차 내용"><span>${w.ne}편</span></label>
+<label class="aiwc${w.nc?'':' off'}"><input type="checkbox"${x.cm&&w.nc?' checked':''}${w.nc?'':' disabled'} onchange="aiTog('${c.id}','${w.s.id}','cm',this.checked)" aria-label="${esc(w.s.title)} RP 댓글"><span>${w.nc}개</span></label></div>`}).join('')}
+<div class="acts" style="margin-top:8px"><button type="button" class="btn ghost sm" onclick="aiAll('${c.id}',true)">모두 담기</button><button type="button" class="btn ghost sm" onclick="aiAll('${c.id}',false)">모두 빼기</button></div></fieldset>`})()}
 <div class="acts"><button class="btn" onclick="aiDown('${c.id}')">${SV(AIDL)} 텍스트 파일 내려받기</button><button class="btn ghost" onclick="aiCopy()">전체 복사</button><span class="mu" style="align-self:center">약 ${kb}KB</span></div>
 <label class="aipl">미리보기<textarea id="aitx" readonly rows="18" spellcheck="false">${esc(D.txt)}</textarea></label>
 <details class="box aihow"><summary>AI에게 이렇게 부탁해 보세요</summary><p>파일을 첨부하고, 예를 들어 이렇게 적어 보세요.</p><p class="aiq">첨부한 파일은 내 캐릭터 ${esc(c.name)}의 대사와 RP 기록이야. 원문을 근거로 말투, 성격, 다른 인물과의 관계를 정리해 줘. 원문에 없는 건 추측이라고 표시해 줘.</p></details></div>`}
