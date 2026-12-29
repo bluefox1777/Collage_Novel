@@ -957,6 +957,16 @@ body.fxoff .ltr.new .ltb i.fc{animation:none}
 .ehid{display:flex;align-items:center;gap:5px;margin:2px 0 0;font-size:12.5px}
 .ehid svg{width:13px;height:13px;flex:none}
 .wauto{margin:4px 0 8px;font-size:13px}
+.aist{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.aist span{display:flex;flex-direction:column;align-items:center;min-width:84px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.aist b{font-size:22px;line-height:1.1}
+.aist small{font-size:13px;font-weight:600;margin-left:2px}
+.aist i{font-style:normal;font-size:12px;color:var(--mute);margin-top:2px}
+.aipl{display:block;margin-top:14px}
+.aipl textarea{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.55;white-space:pre-wrap}
+.aihow{margin-top:16px}
+.aihow summary{cursor:pointer;font-weight:600;padding:4px 0}
+.aiq{padding:10px 14px;border-left:3px solid var(--ac);background:var(--bg);border-radius:6px}
 </style>
 </head>
 <body>
@@ -2198,7 +2208,7 @@ if(!confirm('캐릭터 ‘'+c.name+'’을(를) 삭제할까요?\n\n작품의 �
 db.chars=db.chars.filter(x=>x.id!==id);db.series.forEach(s=>s.eps.forEach(e=>{e.cast=(e.cast||[]).filter(x=>x!==id)}));save();toast('캐릭터를 삭제했어요');ceid=null;avData='';vChars()}
 function vChar(id){const c=db.chars.find(x=>x.id===id);if(!c)return vHome();const L=chSeries(id);
  if(ctVis()){ctStale();app.innerHTML=`<div class="wrap ctw">${ctProfile(c,L)}<details class="box" style="margin:8px 0 24px"><summary class="mu" style="cursor:pointer;padding:12px 0 4px">이 캐릭터의 내 별명 정하기</summary><label>이 캐릭터의 내 별명 <span class="mu">내 화면의 소설에서만 이 이름으로 보여요</span><input id="al" maxlength="20" value="${esc((db.prefs.alias||{})[c.id]||'')}"></label><div class="acts"><button class="btn" onclick="asv('${c.id}')">별명 저장</button></div></details></div>`;if(ctAud&&ctAudId)ctProfMusic();return}
- app.innerHTML=`<div class="wrap"><div class="sh">${av(c.img,c.name).replace('class="av"','class="av lgav"')}<div><h1 style="${chStyle(c.id)}">${esc(c.name)}</h1><p class="mu mrow">${uchip(c.owner)}<span>의 캐릭터${(c.share||[]).length?' · RP 공유: '+(c.share||[]).map(u=>esc(pn(u))).join(', '):''}</span></p>${c.quote||c.font||c.tcolor?`<p class="cq" style="${c.font?`font-family:'${esc(c.font)}',serif;${fsCss(c.font)}`:''}${cvar(c.tcolor)}">“${esc(c.quote||PVS)}”</p>`:''}${lnk(c)?`<div class="acts">${lnk(c)}</div>`:''}</div></div><div class="box" style="margin:0 0 24px"><label>이 캐릭터의 내 별명 <span class="mu">내 화면의 소설에서만 이 이름으로 보여요</span><input id="al" maxlength="20" value="${esc((db.prefs.alias||{})[c.id]||'')}"></label><div class="acts"><button class="btn" onclick="asv('${c.id}')">별명 저장</button></div></div><h2 class="h2">등장하는 작품 ${L.length}개</h2><div>${L.map(s=>chRow(s,id)).join('')||'<p class="mu">아직 이 캐릭터가 등장하는 작품이 없습니다.</p>'}</div>${chCmx(id)}</div>`}
+ app.innerHTML=`<div class="wrap"><div class="sh">${av(c.img,c.name).replace('class="av"','class="av lgav"')}<div><h1 style="${chStyle(c.id)}">${esc(c.name)}</h1><p class="mu mrow">${uchip(c.owner)}<span>의 캐릭터${(c.share||[]).length?' · RP 공유: '+(c.share||[]).map(u=>esc(pn(u))).join(', '):''}</span></p>${c.quote||c.font||c.tcolor?`<p class="cq" style="${c.font?`font-family:'${esc(c.font)}',serif;${fsCss(c.font)}`:''}${cvar(c.tcolor)}">“${esc(c.quote||PVS)}”</p>`:''}<div class="acts"><a class="btn ghost" href="#aich-${c.id}" title="ChatGPT 같은 AI에게 보여 줄 캐릭터 자료">AI 열람용 자료</a>${lnk(c)}</div></div></div><div class="box" style="margin:0 0 24px"><label>이 캐릭터의 내 별명 <span class="mu">내 화면의 소설에서만 이 이름으로 보여요</span><input id="al" maxlength="20" value="${esc((db.prefs.alias||{})[c.id]||'')}"></label><div class="acts"><button class="btn" onclick="asv('${c.id}')">별명 저장</button></div></div><h2 class="h2">등장하는 작품 ${L.length}개</h2><div>${L.map(s=>chRow(s,id)).join('')||'<p class="mu">아직 이 캐릭터가 등장하는 작품이 없습니다.</p>'}</div>${chCmx(id)}</div>`}
 function chCm(id){const o=[];db.series.forEach(s=>{if(blk(s))return;pub(s).forEach(e=>(e.cm||[]).forEach(m=>{if(m.cid===id)o.push({s,e,m})}))});
  return o.sort((a,b)=>(b.m.ts||0)-(a.m.ts||0))}
 const CHP=12;let chp=1;
@@ -2578,7 +2588,7 @@ function nitems(){const n=ntP(),t0=nTs(n.seen),c0=nTs(n.clr),out=[],seen=new Set
 const nUnread=()=>nitems().filter(x=>x.nw).length;
 function hh(){const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.getBoundingClientRect().height+'px')}
 addEventListener('resize',hh);
-const NVM={home:'home',series:'home',read:'home',mine:'mine',write:'mine',rev:'mine',edit:'mine',cast:'mine',new:'mine',chars:'chars',char:'chars',music:'music',notices:'notices',notice:'notices',settings:'settings',colta:'colta'};
+const NVM={home:'home',series:'home',read:'home',mine:'mine',write:'mine',rev:'mine',edit:'mine',cast:'mine',new:'mine',chars:'chars',char:'chars',music:'music',notices:'notices',notice:'notices',settings:'settings',colta:'colta',aich:'chars'};
 function navUI(){const k=NVM[(location.hash.slice(1)||'home').split('-')[0]]||'';
  const cn=document.querySelector('.hd nav>a[data-nv="colta"]');if(cn)cn.hidden=!(ctVis()||(isAdm&&!!ctErr));
  document.querySelectorAll('.hd nav>a[data-nv]').forEach(a=>{const on=a.dataset.nv===k;a.classList.toggle('on',on);
@@ -2667,7 +2677,7 @@ function actTxt(){const p=(location.hash.slice(1)||'home').split('-'),s=p[1]&&fi
   case 'series':return s&&s.priv?'비공개 작품 보는 중':(s&&!blk(s)?`‘${s.title}’ 보는 중`:'작품 보는 중');
   case 'write':case 'rev':return s&&s.priv?'비공개 작품 쓰는 중':'소설 작성 중';
   case 'edit':case 'cast':return s&&s.priv?'비공개 작품 손보는 중':'작품 손보는 중';case 'notice':return '공지 보는 중';
-  case 'chars':return '캐릭터 작성 중';case 'char':return '캐릭터 보는 중';
+  case 'chars':return '캐릭터 작성 중';case 'char':case 'aich':return '캐릭터 보는 중';
   case 'music':return '음원 정리 중';
   case 'notices':return '공지 보는 중';
   case 'alerts':return '알림 보는 중';
@@ -3163,7 +3173,7 @@ function ctProfile(c,L){const me=ctMe(),mine=ctCan(c.id),P=db.ct.posts.filter(p=
 <p class="mu mrow">${uchip(c.owner)}<span>의 캐릭터${(c.share||[]).length?' · RP 공유: '+(c.share||[]).map(u=>esc(pn(u))).join(', '):''}</span></p></div></div>
 ${c.bio?`<p class="ctbio">${ctTxt(c.bio)}</p>`:''}${c.quote||c.font||c.tcolor?`<p class="cq" style="${c.font?`font-family:'${esc(c.font)}',serif;${fsCss(c.font)}`:''}${cvar(c.tcolor)}">“${esc(c.quote||PVS)}”</p>`:''}
 ${st.length?`<div class="ctnow"><span class="ctnowl">근황</span><p>${ctTxt(st[0].x)}</p><span class="mu">${ago(st[0].ts)}</span></div>`:''}
-<div class="acts ctpra">${me&&!mine?`<a class="btn ghost" href="#colta-letter-${me.id}-${c.id}">${SV(CTI.mail)} 편지 쓰기</a>`:''}${mine&&me&&me.id!==c.id?`<button class="btn ghost" onclick="ctAs('${c.id}')">이 캐릭터로 활동하기</button>`:''}${c.owner===ME?`<button class="btn ghost" onclick="location.hash='chars';setTimeout(()=>ced('${c.id}'),0)">프로필 고치기</button>`:''}${tk?`<button type="button" class="btn ghost ctmu" id="ctmu" aria-pressed="false" onclick="ctTheme('${tk.id}')">${SV(ICO.play)}<span>테마곡 · ${esc(tk.name)}</span></button>`:''}${lnk(c)}</div>
+<div class="acts ctpra">${me&&!mine?`<a class="btn ghost" href="#colta-letter-${me.id}-${c.id}">${SV(CTI.mail)} 편지 쓰기</a>`:''}${mine&&me&&me.id!==c.id?`<button class="btn ghost" onclick="ctAs('${c.id}')">이 캐릭터로 활동하기</button>`:''}${c.owner===ME?`<button class="btn ghost" onclick="location.hash='chars';setTimeout(()=>ced('${c.id}'),0)">프로필 고치기</button>`:''}<a class="btn ghost" href="#aich-${c.id}" title="ChatGPT 같은 AI에게 보여 줄 캐릭터 자료">AI 열람용 자료</a>${tk?`<button type="button" class="btn ghost ctmu" id="ctmu" aria-pressed="false" onclick="ctTheme('${tk.id}')">${SV(ICO.play)}<span>테마곡 · ${esc(tk.name)}</span></button>`:''}${lnk(c)}</div>
 <div class="cttb" role="tablist" aria-label="프로필 내용">${tabs.map(t=>`<button type="button" role="tab" aria-selected="${t[0]===tab}" class="${t[0]===tab?'on':''}" onclick="ctTab='${t[0]}';ctRender(1)">${SV(t[3])}<span>${t[1]}</span><span class="mu">${t[2]}</span></button>`).join('')}</div>
 <div class="ctpb2">${body}</div></div>`}
 function ctGuestV(c,G){const me=ctMe(),tops=G.filter(g=>!g.par||!G.some(x=>x.id===g.par)),kids=id=>G.filter(g=>g.par===id).sort((a,b)=>a.ts-b.ts);
@@ -3198,9 +3208,103 @@ function ctNotes(add){if(!db.ct||!db.ct.on)return;const my=new Set(ctMine().map(
  db.ct.let.forEach(l=>{if(l.au===ME||!my.has(l.t))return;add({k:'ctl'+l.id,ts:l.ts,t:`${nm(l.f)} → ${nm(l.t)}`,sub:l.rd?'콜타 · 편지가 왔어요':'콜타 · 새 편지가 왔어요',href:`#colta-letter-${l.t}-${l.f}`,img:(chById(l.f)||{}).img,name:nm(l.f)})});
  db.ct.rev.forEach(r=>{if(r.au===ME)return;const L=ctL(r.l);if(!L||!my.has(L.t))return;add({k:'ctv'+r.id,ts:r.up||r.ts,t:`${nm(r.c)}: ${'★'.repeat(r.stars)} ${r.x.slice(0,40)}`,sub:`콜타 · ‘${L.title}’에 강의평`,href:`#colta-lecture-${L.id}`,img:(chById(r.c)||{}).img,name:nm(r.c)})})}
 
+// ===================== AI 열람용 캐릭터 자료 =====================
+// 캐릭터의 프로필·등장 회차·회차별 대사·인물 관계·RP 댓글을 AI가 읽기 좋은 글 하나로 모은다.
+// 지금 로그인한 사람이 볼 수 있는 것만 담는다 (공개 회차, 쓴 사람·공동 작가에게는 비공개 회차도).
+let aiCtx=false;
+const AIDL=`<path d='M12 4v11'/><path d='m7 10 5 5 5-5'/><path d='M5 20h14'/>`;
+const AIBLK='p,div,li,blockquote,h1,h2,h3,h4,h5,h6';
+const aiT=x=>String(x||'').replace(/[\u200b\ufeff]/g,'').replace(/\u00a0/g,' ').replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').trim();
+// 회차 본문을 문단(가장 안쪽 블록) 단위로 나눈다. 장면 구분선은 '---'
+function aiBlocks(html){const d=document.createElement('div');d.innerHTML=html||'';const out=[];
+ const walk=n=>{for(const x of n.childNodes){if(x.nodeType!==1)continue;const t=x.tagName;
+  if(t==='HR'){out.push({hr:1});continue}
+  if(x.matches(AIBLK)){if(x.querySelector(AIBLK+',hr'))walk(x);else out.push({el:x});continue}
+  if(x.querySelector(AIBLK+',hr'))walk(x);else out.push({el:x})}};
+ walk(d);return out}
+// 문단을 글자로: 다른 캐릭터의 대사 앞에는 [이름]을 붙여 누가 말했는지 보이게
+function aiLine(el,id){const c=el.cloneNode(true);
+ c.querySelectorAll('.dg[data-c]').forEach(x=>{if(x.parentElement&&x.parentElement.closest('.dg[data-c="'+x.dataset.c+'"]'))return;
+  const ch=chById(x.dataset.c),who=ch?ch.name:'';x.textContent=(x.dataset.c===id?'▶ ':'')+(who?'['+who+'] ':'')+aiT(x.textContent)});
+ c.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return aiT(c.textContent)}
+// 이 캐릭터의 대사만
+function aiSays(el,id){return [...el.querySelectorAll('.dg[data-c="'+id+'"]')].filter(x=>!(x.parentElement&&x.parentElement.closest('.dg[data-c="'+id+'"]'))).map(x=>aiT(x.textContent)).filter(t=>t.replace(/[“”"'‘’\s.…]/g,''))}
+const aiEpName=(s,x)=>`${s.title} ${s.kind==='short'?'(단편)':x.n+'화'} 「${x.e.title}」`;
+function aiDoc(id){const c=chById(id);if(!c)return {txt:'',n:{}};
+ const L=chSeries(id),now=new Date(),N={ep:0,say:0,rel:0,cm:0},o=[];
+ const dt=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+ o.push(`# 캐릭터 자료: ${c.name}`,'',
+  `이 문서는 웹소설 사이트 ‘라이브러리 오브 콜라주’에 올라온 캐릭터 ‘${c.name}’의 자료를 모은 것입니다 (${dt} 기준).`,
+  '콜라주 학원은 서로 다른 세계관의 캐릭터들이 모인 학원이고, 여기 실린 대사와 RP 댓글은 작가와 회원들이 쓴 원문 그대로입니다.',
+  '캐릭터의 말투·성격·관계·설정을 정리하거나 구체화할 때 이 원문을 근거로 삼아 주세요. 원문에 없는 내용은 추측이라고 밝혀 주세요.','');
+ o.push('## 기본 정보',`- 이름: ${c.name}`,`- 만든 사람: ${pn(c.owner)}`);
+ if(c.role)o.push(`- 콜라주 학원에서의 신분: ${c.role}`);
+ if(c.world)o.push(`- 출신 세계: ${c.world}`);
+ if(c.quote)o.push(`- 대표 대사: “${aiT(c.quote)}”`);
+ if(c.bio)o.push(`- 소개: ${aiT(c.bio).replace(/\n/g,' / ')}`);
+ if(/^https?:\/\//.test(c.link||''))o.push(`- 위키 문서: ${c.link}`);
+ if((c.share||[]).length)o.push(`- RP를 함께 쓰는 회원: ${(c.share||[]).map(pn).join(', ')}`);
+ o.push('');
+ // 등장 회차와 대사
+ const eps=[];L.forEach(s=>chEps(s,id).forEach(x=>eps.push({s,x})));
+ N.ep=eps.length;
+ o.push(`## 등장 회차 (${eps.length}편)`);
+ if(!eps.length)o.push('- 아직 등장한 회차가 없습니다.');
+ eps.forEach(({s,x})=>{const e=x.e,tg=[(e.leads||[]).includes(id)&&'주요 인물',(e.povc===id||Object.values(e.psc||{}).includes(id))&&'시점 인물',e.st!=='공개'&&'비공개 회차'].filter(Boolean);
+  o.push(`- ${aiEpName(s,x)}${tg.length?' — '+tg.join(', '):''}`)});
+ o.push('');
+ o.push(aiCtx?'## 회차별 대사와 앞뒤 문단':'## 회차별 대사');
+ o.push(aiCtx?'(▶ 표시가 이 캐릭터의 대사, [이름]은 말한 캐릭터입니다. 앞뒤 문단은 상황을 알려 주는 서술입니다.)':`(이 캐릭터가 한 말만 회차 순서대로 모았습니다.)`);
+ let any=0;
+ eps.forEach(({s,x})=>{const B=aiBlocks(x.e.html),hit=[];
+  B.forEach((b,i)=>{if(b.el&&aiSays(b.el,id).length)hit.push(i)});
+  if(!hit.length)return;any=1;o.push('',`### ${aiEpName(s,x)}`);
+  if(x.e.pov)o.push(`(서술 시점: ${x.e.pov}${x.e.povc&&chById(x.e.povc)?' · '+chById(x.e.povc).name:''})`);
+  if(!aiCtx){hit.forEach(i=>aiSays(B[i].el,id).forEach(t=>{o.push('- '+t.replace(/\n/g,' '));N.say++}));return}
+  // 앞뒤 문단까지: 빈 줄은 건너뛰고 글이 있는 앞뒤 문단을 붙인다. 붙어 있는 구간은 하나로 묶는다
+  const V=B.map((b,i)=>({b,i,t:b.hr?'---':aiLine(b.el,id)})).filter(v=>v.t),pos=new Map(V.map((v,k)=>[v.i,k]));
+  const want=new Set();hit.forEach(i=>{const k=pos.get(i);if(k==null)return;for(let j=k-1;j<=k+1;j++)if(j>=0&&j<V.length)want.add(j)});
+  let prev=-2;[...want].sort((a,b)=>a-b).forEach(j=>{if(prev>=0&&j>prev+1)o.push('…');prev=j;const v=V[j];o.push(v.t);if(hit.includes(v.i))N.say+=aiSays(v.b.el,id).length})});
+ if(!any)o.push('','- 본문에서 이 캐릭터의 대사 서식으로 표시된 대사가 없습니다.');
+ o.push('');
+ // 인물 관계 (회차 순서대로 — 관계가 바뀌어 가는 흐름이 보이게)
+ const fmt=v=>[v.r&&'관계: '+v.r,v.e&&'감정: '+v.e,v.q&&'대표 대사: “'+aiT(v.q)+'”',v.d&&'설명: '+aiT(v.d).replace(/\n/g,' ')].filter(Boolean).join(' / ');
+ const R=[];L.forEach(s=>chEsV(s).forEach((e,i)=>{const rel=e.rel||{},x={e,n:i+1};
+  Object.entries(rel[id]||{}).forEach(([k,v])=>{if(v&&(v.r||v.e||v.q||v.d))R.push(`- [${aiEpName(s,x)}] ${c.name} → ${relN(k)||'?'}: ${fmt(v)}`)});
+  Object.entries(rel).forEach(([a,m])=>{if(a===id)return;const v=(m||{})[id];if(v&&(v.r||v.e||v.q||v.d))R.push(`- [${aiEpName(s,x)}] ${relN(a)||'?'} → ${c.name}: ${fmt(v)}`)})}));
+ N.rel=R.length;
+ o.push(`## 인물 관계 (${R.length}개, 회차 순서)`,...(R.length?R:['- 적힌 인물 관계가 없습니다.']),'');
+ // RP 댓글 (오래된 것부터), 누구에게 단 답글인지와 달린 답글까지
+ const C=chCm(id).slice().reverse();N.cm=C.length;
+ o.push(`## 이 캐릭터의 RP 댓글 (${C.length}개, 오래된 순)`);
+ if(!C.length)o.push('- 아직 이 캐릭터로 남긴 댓글이 없습니다.');
+ C.forEach(({s,e,m})=>{const all=e.cm||[],par=m.parent&&all.find(y=>y.id===m.parent),es=chEsV(s),n=es.findIndex(y=>y.id===e.id)+1;
+  o.push('',`### [${s.title} ${s.kind==='short'?'(단편)':n+'화'} 「${e.title}」] ${m.d||''}`);
+  if(par)o.push(`> ${par.name}의 댓글에 단 답글: “${aiT(par.text).replace(/\n/g,' ').slice(0,200)}”`);
+  o.push(aiT(m.text));
+  const kids=all.filter(y=>y.parent===m.id).sort((a,b)=>(a.ts||0)-(b.ts||0));
+  kids.forEach(k=>o.push(`  ↳ ${k.name}: ${aiT(k.text).replace(/\n/g,' ')}`))});
+ return {txt:o.join('\n').replace(/\n{3,}/g,'\n\n').trim()+'\n',n:N}}
+function vAiChar(id){const c=chById(id);if(!c)return vHome();const D=aiDoc(id),kb=Math.max(1,Math.round(new Blob([D.txt]).size/1024));
+ app.innerHTML=`<div class="wrap"><a class="ctbk" href="#char-${c.id}">${SV(ICO.back)}${esc(c.name)}의 페이지</a>
+<h1>AI 열람용 자료 · <span style="${chStyle(c.id)}">${esc(c.name)}</span></h1>
+<p class="mu">ChatGPT 같은 AI에게 이 캐릭터를 알려 줄 때 쓰는 자료예요. 파일로 내려받아 AI 대화창에 첨부하거나, 복사해서 붙여넣어 주세요.<br>지금 내가 볼 수 있는 내용만 담기고, 내려받을 때마다 그 순간의 최신 내용으로 만들어져요.</p>
+<div class="aist"><span><b>${D.n.ep}<small>편</small></b><i>등장 회차</i></span><span><b>${D.n.say}<small>줄</small></b><i>대사</i></span><span><b>${D.n.rel}<small>개</small></b><i>인물 관계</i></span><span><b>${D.n.cm}<small>개</small></b><i>RP 댓글</i></span></div>
+<label class="ck"><input type="checkbox" id="aictx"${aiCtx?' checked':''} onchange="aiCtx=this.checked;vAiChar('${c.id}')">대사마다 앞뒤 문단도 함께 담기 <span class="mu">어떤 상황에서 한 말인지 알기 쉬워요. 파일은 길어져요</span></label>
+<div class="acts"><button class="btn" onclick="aiDown('${c.id}')">${SV(AIDL)} 텍스트 파일 내려받기</button><button class="btn ghost" onclick="aiCopy()">전체 복사</button><span class="mu" style="align-self:center">약 ${kb}KB</span></div>
+<label class="aipl">미리보기<textarea id="aitx" readonly rows="18" spellcheck="false">${esc(D.txt)}</textarea></label>
+<details class="box aihow"><summary>AI에게 이렇게 부탁해 보세요</summary><p>파일을 첨부하고, 예를 들어 이렇게 적어 보세요.</p><p class="aiq">첨부한 파일은 내 캐릭터 ${esc(c.name)}의 대사와 RP 기록이야. 원문을 근거로 말투, 성격, 다른 인물과의 관계를 정리해 줘. 원문에 없는 건 추측이라고 표시해 줘.</p></details></div>`}
+function aiName(c){const d=new Date(),p=n=>String(n).padStart(2,'0');return (c.name||'캐릭터').replace(/[\\/:*?"<>|\s]+/g,'_')+'_AI자료_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'.txt'}
+function aiDown(id){const c=chById(id);if(!c)return;const t=aiDoc(id).txt;
+ const u=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');
+ a.href=u;a.download=aiName(c);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('파일을 내려받았어요')}
+function aiCopy(){const t=$('#aitx');if(!t)return;
+ const done=()=>toast('복사했어요. AI 대화창에 붙여넣어 주세요');
+ try{navigator.clipboard.writeText(t.value).then(done,()=>{t.select();document.execCommand('copy');done()})}catch(e){t.select();try{document.execCommand('copy');done()}catch(x){toast('글상자를 눌러 직접 복사해 주세요')}}}
+
 
 function route(){if(!ME){vAuth();return}drRun();if(location.hash!==ctAudAt)ctAudStop();wpClose();document.body.classList.remove('rview','ruih');ruiY=0;clearTimeout(ruiT);const p=(location.hash.slice(1)||'home').split('-');if(p[0]!=='read'&&p[0]!=='series')bgStop();if(p[0]!=='rev')rev=null;if(p[0]!=='read'){rcid=null;wpLast=''}if(p[0]!=='notice'&&p[0]!=='notices')nedit=null;pvClose();
-const m={series:()=>{if(ordS&&ordS!==p[1])ordS=null;vSeries(p[1])},read:()=>vRead(p[1],p[2]),write:()=>vWrite(p[1],p[2]),rev:()=>vRev(p[1],p[2]),edit:()=>vEdit(p[1]),new:()=>vNew(p[1]),chars:()=>{ceid=null;avData='';vChars()},char:()=>{if(chc!==p[1]){chc=p[1];chp=1;ctTab='';ctGre=null;ctEd=null}vChar(p[1])},colta:()=>{if(location.hash!==ctLastH){ctLastH=location.hash;ctEd=null;ctStar=0;if(p[1]!=='post')ctRe=null;if(!['board','post'].includes(p[1]))ctLim=20;if(p[1]!=='lecnew'&&p[1]!=='lecedit')ctSlots=null}vColta(p[1],p[2],p[3])},user:()=>vUser(p[1]),cast:()=>vCast(p[1],p[2]),settings:vSet,music:vMusic,alerts:vAlerts,notices:vNotices,notice:()=>vNotice(p[1]),mine:vMine};
+const m={series:()=>{if(ordS&&ordS!==p[1])ordS=null;vSeries(p[1])},read:()=>vRead(p[1],p[2]),write:()=>vWrite(p[1],p[2]),rev:()=>vRev(p[1],p[2]),edit:()=>vEdit(p[1]),new:()=>vNew(p[1]),chars:()=>{ceid=null;avData='';vChars()},char:()=>{if(chc!==p[1]){chc=p[1];chp=1;ctTab='';ctGre=null;ctEd=null}vChar(p[1])},colta:()=>{if(location.hash!==ctLastH){ctLastH=location.hash;ctEd=null;ctStar=0;if(p[1]!=='post')ctRe=null;if(!['board','post'].includes(p[1]))ctLim=20;if(p[1]!=='lecnew'&&p[1]!=='lecedit')ctSlots=null}vColta(p[1],p[2],p[3])},user:()=>vUser(p[1]),aich:()=>vAiChar(p[1]),cast:()=>vCast(p[1],p[2]),settings:vSet,music:vMusic,alerts:vAlerts,notices:vNotices,notice:()=>vNotice(p[1]),mine:vMine};
 (Object.prototype.hasOwnProperty.call(m,p[0])?m[p[0]]:vHome)();bellUI();navUI();verUI();wfInit();fxWatch();document.body.classList.toggle('fxoff',!!db.prefs.fxOff);hh();onJoin();onTrack();window.scrollTo(0,0);if(p[0]==='home'||p[0]==='series')stale()}
 addEventListener('hashchange',route);
 boot();
