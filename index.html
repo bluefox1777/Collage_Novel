@@ -1725,7 +1725,7 @@ function wfInit(){let o={};try{o=JSON.parse(localStorage.getItem('cn-fold')||'{}
   lg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wfTog(lg)}})})}
 const ib=(t,on,svg)=>`<button type="button" class="ic" title="${t}" aria-label="${t}" onclick="${on}">${svg}</button>`;
 const tb1=b=>b[3]==='hr'?ib('장면 구분선 (독자에게 보여요)',`fmt('insertHorizontalRule','')`,SV(ICO.hr))+ib('숨은 장면 구분 (BGM만 바뀌고 독자에게 안 보여요)',`HRQ()`,SV(ICO.hrq)):ib(b[0],/^justify/.test(b[1])?`aln('${b[1].slice(7).toLowerCase().replace('full','justify')}')`:`fmt('${b[1]}','${b[2]}')`,SV(ICO[b[3]]));
-function tbar(){return TB2.slice(0,6).map(tb1).join('')+ib('인용',`pnl('qp')`,SV(ICO.quote))+ib('링크 넣기',`pnl('lb');if(!$('#lb').hidden)$('#lu').focus()`,SV(ICO.link))+ib('링크 해제',`fmt('unlink')`,SV(ICO.unlink))+ib('맞춤법 검사',`spc()`,SV(ICO.spell))+TB2.slice(6).map(tb1).join('')+ib('되돌리기 (Ctrl+Z)',`edUndo()`,UNDO)+ib('다시 실행 (Ctrl+Shift+Z)',`edRedo()`,REDO)+`<span class="sw">${COL.map(c=>`<button type="button" class="dot" title="글자색" aria-label="글자색 ${c}" style="background:${c}" onclick="clr('${c}')"></button>`).join('')}<input type="color" id="cc" value="#2471a3" title="글자색 직접 선택" aria-label="글자색 직접 선택" oninput="hexOut('cc','cch')" onchange="clr(this.value)"><input class="hxi" id="cch" value="#2471a3" maxlength="7" spellcheck="false" title="색상 코드" aria-label="색상 코드" placeholder="#2471a3" oninput="hexIn('cc','cch')" onchange="hexIn('cc','cch',()=>clr($('#cc').value))" onkeydown="if(event.key==='Enter'){event.preventDefault();hexIn('cc','cch',()=>clr($('#cc').value))}">${ib('고른 색을 저장',`svc($('#cc').value)`,SV(ICO.plus))}${window.EyeDropper?ib('스포이드로 화면에서 색 고르기',`eye()`,SV(ICO.pip)):''}</span><span class="sw" id="sc"></span><button type="button" class="fs tbb" onclick="rpOpen(this)">바꾸기</button><button type="button" class="fs tbb" onclick="fxOpen(this)">효과</button><button type="button" class="fs tbb" onclick="szOpen(this)">크기</button><button type="button" class="fs tbb fbt" onclick="fpOpen(this,'',f=>{if(f)fnt(f)})" title="글꼴 바꾸기">${SV(ICO.aa)}<span>글꼴</span></button>`+ib('삽화 넣기',`$('#if').click()`,SV(ICO.img))+ib('서식 지우기',`fmt('removeFormat')`,SV(ICO.eraser))+`<span class="sw ctb" id="ctb"></span><input type="file" id="if" accept="image/*" onchange="pickI(this)">`}
+function tbar(){return TB2.slice(0,6).map(tb1).join('')+ib('인용',`pnl('qp')`,SV(ICO.quote))+ib('링크 넣기',`pnl('lb');if(!$('#lb').hidden)$('#lu').focus()`,SV(ICO.link))+ib('링크 해제',`fmt('unlink')`,SV(ICO.unlink))+ib('맞춤법 검사',`spc()`,SV(ICO.spell))+TB2.slice(6).map(tb1).join('')+ib('되돌리기 (Ctrl+Z)',`edUndo()`,UNDO)+ib('다시 실행 (Ctrl+Shift+Z)',`edRedo()`,REDO)+`<span class="sw">${COL.map(c=>`<button type="button" class="dot" title="글자색" aria-label="글자색 ${c}" style="background:${c}" onclick="clr('${c}')"></button>`).join('')}<input type="color" id="cc" value="#2471a3" title="글자색 직접 선택" aria-label="글자색 직접 선택" oninput="hexOut('cc','cch')" onchange="clr(this.value)"><input class="hxi" id="cch" value="#2471a3" maxlength="7" spellcheck="false" title="색상 코드" aria-label="색상 코드" placeholder="#2471a3" oninput="hexIn('cc','cch')" onchange="hexIn('cc','cch',()=>clr($('#cc').value))" onkeydown="if(event.key==='Enter'){event.preventDefault();hexIn('cc','cch',()=>clr($('#cc').value))}">${ib('고른 색을 저장',`svc($('#cc').value)`,SV(ICO.plus))}${window.EyeDropper?ib('스포이드로 화면에서 색 고르기',`eye()`,SV(ICO.pip)):''}</span><span class="sw" id="sc"></span><button type="button" class="fs tbb" onclick="rpOpen(this)">바꾸기</button><button type="button" class="fs tbb" onclick="fxOpen(this)">효과</button><button type="button" class="fs tbb" onclick="szOpen(this)">크기</button><button type="button" class="fs tbb fbt" onclick="fpOpen(this,'',f=>{if(f)fnt(f)})" title="글꼴 바꾸기">${SV(ICO.aa)}<span>글꼴</span></button>`+ib('삽화 넣기',`$('#if').click()`,SV(ICO.img))+ib('서식 지우기 (대사 서식·글자색·글꼴·효과까지 모두)',`clrFmt()`,SV(ICO.eraser))+`<span class="sw ctb" id="ctb"></span><input type="file" id="if" accept="image/*" onchange="pickI(this)">`}
 function svc(c){c=String(c).toLowerCase();if(!/^#[0-9a-f]{6}$/.test(c))return;db.colors=[c,...(db.colors||[]).filter(x=>x!==c)].slice(0,12);save();rsw()}
 function rsw(){const e=$('#sc');if(e)e.innerHTML=(db.colors||[]).map((c,i)=>/^#[0-9a-f]{6}$/.test(c)?`<button type="button" class="dot" title="저장한 색 (클릭: 적용, 우클릭 또는 길게 누르기: 삭제)" aria-label="저장한 색 ${c}" style="background:${c}" onclick="clr('${c}')" oncontextmenu="dc(${i});return false"></button>`:'').join('')}
 function dc(i){db.colors.splice(i,1);save();rsw()}
@@ -1876,6 +1876,35 @@ function applySel(make,strip){const e=$('#ed');if(!e)return false;e.focus();
  if(made.length){try{const nr=document.createRange();nr.setStartBefore(made[0].f);nr.setEndAfter(made[made.length-1].l);
   const s2=getSelection();s2.removeAllRanges();s2.addRange(nr);sr=nr.cloneRange()}catch(x){}}
  dr();return true}
+// 서식 지우기: 고른 글자를 아무 서식 없는 보통 글로 되돌린다. 캐릭터 대사 서식·이름표·글자색·글꼴·크기·효과·굵게/기울임까지 모두 벗기고, 링크와 삽화만 남긴다
+const CLRP=['color','font-family','font-size','font-weight','font-style','text-decoration','text-decoration-line','background','background-color','text-shadow','letter-spacing','-webkit-text-stroke'];
+function clrStrip(d){
+ [...d.querySelectorAll('span,b,i,u,s,em,strong,sub,sup,mark,font,strike,small,big,code,tt')].reverse().forEach(x=>x.replaceWith(...x.childNodes));
+ d.querySelectorAll('a').forEach(x=>{x.removeAttribute('style');x.removeAttribute('class')});
+ d.normalize()}
+function clrFmt(){const e=$('#ed');if(!e)return;rs();let r=selRng();
+ // 드래그하지 않고 커서만 둔 경우: 커서가 든 대사·서식 덩어리 하나를 통째로 지운다
+ if(!r||r.collapsed){let n=r&&r.startContainer,top=null;if(n&&n.nodeType===3)n=n.parentElement;
+  while(n&&n!==e&&e.contains(n)&&INLT.test(n.tagName||'')){if(n.tagName!=='A')top=n;n=n.parentElement}
+  if(!top){toast('서식을 지울 글자를 먼저 드래그해 주세요');return}
+  const s=getSelection(),nr=document.createRange();nr.selectNodeContents(top);s.removeAllRanges();s.addRange(nr);sr=nr.cloneRange();r=nr}
+ // 문단 자체에 붙어 있는 글자색·글꼴(붙여넣은 글에 흔하다)도 걷어낸다. 정렬·들여쓰기는 그대로 둔다
+ const bl=[...e.querySelectorAll('p,div,li,blockquote,h1,h2,h3,h4,h5,h6')].filter(b=>b.getAttribute('style')&&r.intersectsNode(b));
+ const ok=applySel(()=>null,clrStrip);if(!ok)return;
+ // 대사 한 줄의 일부만 골랐다면 고른 부분이 아직 대사 칸 안에 있다. 그 칸을 앞·뒤로 갈라 고른 부분만 밖으로 꺼낸다
+ const r2=selRng();if(r2&&!r2.collapsed){const m1=document.createElement('i'),m2=document.createElement('i');m1.className=m2.className='clrm';
+  const a=r2.cloneRange();a.collapse(false);a.insertNode(m2);const b=r2.cloneRange();b.collapse(true);b.insertNode(m1);
+  const fmtAnc=m=>{let top=null,n=m.parentElement;while(n&&n!==e&&e.contains(n)&&INLT.test(n.tagName||'')){if(n.tagName!=='A')top=n;n=n.parentElement}return top};
+  for(let k=0;k<40;k++){const A=fmtAnc(m1)||fmtAnc(m2);if(!A)break;const x=document.createRange(),keep=f=>f.textContent.replace(/\u200b/g,'')||f.querySelector&&f.querySelector('img,br');
+   if(A.contains(m1)){x.setStart(A,0);x.setEndBefore(m1);const f=x.extractContents();if(keep(f)){const c=A.cloneNode(false);c.removeAttribute('id');c.appendChild(f);A.before(c)}}
+   if(A.contains(m2)){x.setStartAfter(m2);x.setEnd(A,A.childNodes.length);const f=x.extractContents();if(keep(f)){const c=A.cloneNode(false);c.removeAttribute('id');c.appendChild(f);A.after(c)}}
+   A.replaceWith(...A.childNodes)}
+  try{const nr=document.createRange();nr.setStartAfter(m1);nr.setEndBefore(m2);const s=getSelection();s.removeAllRanges();s.addRange(nr);sr=nr.cloneRange()}catch(x){}
+  m1.remove();m2.remove()}
+ bl.forEach(b=>{CLRP.forEach(k=>b.style.removeProperty(k));if(!b.getAttribute('style'))b.removeAttribute('style')});
+ // 대사 칸을 벗기며 남은 보이지 않는 구분 문자와 빈 껍데기 정리
+ e.querySelectorAll('.dg,.nt').forEach(x=>{if(!x.textContent.replace(/[\s\u200b]/g,'')&&!x.querySelector('img,br'))x.remove()});
+ dr();toast('보통 글로 바꿨어요')}
 const FXC=/(?:^|\s)fx-[a-z]+(?:\s|$)/;
 function fxp(v){if(!v)return;
  const txt=selStr();
